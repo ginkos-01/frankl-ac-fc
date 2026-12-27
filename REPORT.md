@@ -1,4 +1,4 @@
-# Frankl 聯集封閉族猜想（1979）— 完整研究報告（第六輪定稿版）
+# Action-Closed FC（AC-FC）與 Frankl 聯集封閉族猜想 — 研究報告
 
 > **核心概念正名**：
 > 本報告所有理論與判定機皆嚴格區分 **標準 Poonen-FC（Poonen 1992）**（要求對所有同時**自身聯集封閉**且對 $\mathcal{B}$ 吸收的族 $\mathcal{A} \subseteq 2^{[k]}$ 皆有 $\sum_{S \in \mathcal{A}}(w(S)-\frac{1}{2}) \ge 0$）與 **Action-Closed FC（`AC-FC` / Picard 線性閉包強 FC 族）**（移除內部聯集封閉約束 $\mathcal{A} \uplus \mathcal{A} = \mathcal{A}$，僅要求對 $\mathcal{B}$ 吸收）。兩者滿足 **`AC-FC ⟹ 標準 Poonen-FC ⟹ Frankl 猜想`**，反之不成立。
@@ -17,7 +17,7 @@
 2. **定理 2（廣義共同頂點分離定理，`design_fc_r2.py`, `k4free_n6_r3.py`）**：對一切 $k \ge 4$、所有邊含頂點 `0` 且大小 $\ge 3$ 的超圖，必有 $t^*_{\text{AC}} \le -\frac{1}{2(k-2)} < 0$（`star_{k,3}` 於 `k=4..10` 精確取等）。這從理論上精確解釋為何標準 Poonen-FC 判定無法以最大流替代 ILP。
 3. **定理 3（$\mathcal{C}_m^{(3)}$ AC-FC 權重唯一性與普遍邊極小性，`theorems_r5.py`）**：顯式 $(2m+2)$-割獨立集 Farkas 證書給出 $t^*_{\text{AC}}(\mathcal{C}_m^{(3)} \setminus \{e\}) \le -\frac{1}{m(m+3)}$（已驗證 `m=2..20`）。
 4. **定理 4（$\mathcal{P}_{2m+1}^{(3)}$ AC-FC 權重唯一性、嚴格非均權與普遍邊極小性，`theorems_r5.py`）**：1 行非均權證書 $w_{\text{unif}}(T_{\text{nu}}) = \frac{m+1}{2m+1} > \frac{1}{2}$、閉環權重鏈與 $2m+2$ 條邊顯式 $w(T^*(e)) = \frac{1}{2} + \frac{1}{2(m+1)}$ 獨立集證書（已驗證 `m=3..15`）。
-5. **定理 5（第六輪新突破：2-配對望遠鏡勢能與 $r=4$ 線性邊數 AC-FC 族 $\mathcal{D}_m^{(4)}$，`higher_unif_r6.py`）**：
+5. **定理 5（2-配對望遠鏡勢能與 $r=4$ 線性邊數 AC-FC 族 $\mathcal{D}_m^{(4)}$，`higher_unif_r6.py`）**：
    - $\mathcal{D}_m^{(4)} = \{P_i \cup P_{i+1}\} \cup \{P_i \cup \{x,y\} : x\in P_{i+1}, y\in P_{i+2}\}$（`k=2m, |E|=5m`）經 64 元纖維 5 桶不相交證明為均權 AC-FC（`m≥4` 時 $K_5^{(4)}$-free；`m=3` 為 $K_6^{(4)}$），且具唯一均權與普遍單邊極小性（驗證 `m=3..20`）。
    - **推論 5.1**：奇數頂點非均權 4-均勻族 $\mathcal{P}_{2m+1}^{(4)}$（`k=2m+1≥11, |E|=5(m+1)`）；已驗證 $\mathcal{P}_{11}^{(4)}$ 為 $K_5^{(4)}$-free、`thm_cut=0`、`unif_cut=-47/11`。
    - 另驗證 5-均勻線性族 $\mathcal{D}_m^{(5)}$（`m=4: k=8, |E|=56`、`m=5: k=10, |E|=70` 皆 `unif_min_cut=0`）及完全超圖臨界 $K_{2r-2}^{(r)}$（`r=2..5` 皆 `0`，$K_{2r-3}^{(r)}$ 皆 `<0`）。
@@ -34,7 +34,7 @@
     1. $\mathcal{P}_7^{(3)} \cong \mathcal{G}_2^{(3)} = \operatorname{cone}_x(2\times C_3) + \{0,1,3\} + \{2,4,5\}$（`|Aut|=8`）。
     2. `df8 = cone_x(C_6) + {0,1,3} + {2,4,5}`（`|Aut|=12`）。
 
-## 4. 第七輪完美收口：Lean 4.37.1 零依賴核心形式化與論文定稿
+## 4. Lean 4.37.1 零依賴核心形式化與論文
 
 - **Lean 4.37.1 核心形式化（[`lean/ACFC.lean`](lean/ACFC.lean)）**：完全零 Mathlib 依賴、零 `sorry`、零自訂 `axiom`、零 `native_decide`（僅使用核心規約 `decide`），完整形式化全部 **19 條主定理**並通過 `#print axioms` 稽核（僅含標準核心公理 `propext`, `Classical.choice`, `Quot.sound` 或無公理）：
   - 核心橋接與工具：`acfc_implies_standard_poonen_fc`、`acfc_implies_frankl`、`indep_set_bound`、`flow_soundness`

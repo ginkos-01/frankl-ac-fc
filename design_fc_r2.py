@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Round 2 exact Poonen-FC deep dive on K_4^(3)-free 3-uniform hypergraphs, block designs,
+Exact AC-FC analysis on K_4^(3)-free 3-uniform hypergraphs, block designs,
 and the star_k sequence (Frankl's Union-Closed Sets Conjecture, 1979).
 
 All certificates use 100% exact fractions.Fraction and exact integer Dinic/Picard min-cut.

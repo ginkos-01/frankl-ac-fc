@@ -429,7 +429,7 @@ def approx_uc_obstruction() -> Dict:
 
 def main():
     t0 = time.time()
-    print("=== Problem 3: Entropy Method & Coupling Barrier Explorer ===")
+    print("=== Frankl's Conjecture: Entropy Method & Coupling Barrier Explorer ===")
     bop = verify_boppana()
     print(f"  1. Boppana verified: min slack = {bop['min_grid_slack']:.3e} at {bop['min_grid_point']}, "
           f"universal bound = {bop['universal_freq_bound_3_minus_sqrt5_over_2']:.9f}")

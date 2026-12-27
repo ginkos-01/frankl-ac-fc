@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Round 4 Problem 3 (Frankl's Union-Closed Sets Conjecture):
+Balanced Pair-Digraph AC-FC Theorem and circulant / [7] exploration:
   1. Balanced Pair-Digraph FC Theorem verification:
        - C_m^(3) for m = 2, 3, 4, 5, 6 (k = 4, 6, 8, 10, 12)
        - Pinched odd-k family P_{2m+1}^(3) for k = 7, 9, 11 (8, 10, 12 edges)

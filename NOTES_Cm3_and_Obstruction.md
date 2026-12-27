@@ -65,7 +65,7 @@ $$0 \le \sum_{S \in \mathcal{A}} \sum_{P \in \mathcal{P}} d(P)\bigl(|S \cap P| -
 
 ---
 
-## 5. 定理 5（第六輪新突破）：線性邊數 4-均勻 AC-FC 無窮族 $\mathcal{D}_m^{(4)}$ 與奇數族 $\mathcal{P}_{2m+1}^{(4)}$
+## 5. 定理 5：線性邊數 4-均勻 AC-FC 無窮族 $\mathcal{D}_m^{(4)}$ 與奇數族 $\mathcal{P}_{2m+1}^{(4)}$
 
 > **定理 5（2-配對望遠鏡勢能定理，$r = 4$，零電腦證明）**
 > 設 $m \ge 3$，$X = [2m]$，$P_i = \{2i, 2i+1\}$（$i \in \mathbb{Z}/m\mathbb{Z}$）。定義 4-均勻超圖（$5m$ 條邊）：
@@ -131,6 +131,6 @@ $$0 \le \sum_{S \in \mathcal{A}} \sum_{i=0}^{m-1} \bigl(|S \cap P_i| - 1\bigr) =
 
 ---
 
-## 8. 第七輪：Lean 4.37.1 零依賴核心形式化與論文定稿
+## 8. Lean 4.37.1 零依賴核心形式化與論文
 
 為消除對人類或 AI 文字推導的信任門檻，上述全部主定理與有限證書 `df8` 已在零 Mathlib 依賴、零 `sorry`、零自訂 `axiom`、零 `native_decide`（僅核心 `decide`）的單檔 [`lean/ACFC.lean`](lean/ACFC.lean)（Lean 4.37.1）中完整形式化，共計 **19 條主定理**，全部通過 `#print axioms` 稽核（僅依賴標準 Lean 核心公理 `propext`, `Classical.choice`, `Quot.sound` 或無公理）。詳見投稿級 `amsart` 論文稿 [`paper/acfc_frankl.tex`](paper/acfc_frankl.tex) 第 7 節與 `bash verify_all.sh`。

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Round 6 Problem 3 (Frankl's Union-Closed Sets Conjecture):
+Exact verification of Theorem 5 and Corollary 5.1 (r = 4, 5 linear AC-FC families):
   Exact verification of Higher-Uniformity Linear-Size Action-Closed FC (AC-FC) Families:
     1. Theorem 5: 64-node fiber proof & 5-bucket disjoint accounting for D_m^(4)
        (2-pair telescoping potential phi(s0, s1) = -1_{s0=0 or (s0,s1)=(1,0)}).

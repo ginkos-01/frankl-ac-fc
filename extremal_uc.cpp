@@ -382,7 +382,7 @@ int main() {
     std::ofstream jos("results/extremal_uc.json");
     jos << "{\n  \"exact_census\": [\n";
 
-    std::cout << "=== Problem 3: Exact Union-Closed Census (n = 2, 3, 4) ===\n";
+    std::cout << "=== Frankl's Conjecture: Exact Union-Closed Census (n = 2, 3, 4) ===\n";
     for (int n : {2, 3, 4}) {
         exact_census_small(n, jos);
         jos << (n < 4 ? ",\n" : "\n");

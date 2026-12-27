@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Round 5 Problem 3 (Frankl's Union-Closed Sets Conjecture):
+Exact verification of Theorems 3 and 4 (C_m^(3), P_{2m+1}^(3), and G_m^(3)):
   Exact rational verification of:
     1. Theorem 3: Weight Uniqueness & Universal Edge-Minimality of C_m^(3)
        (explicit (2m+2)-cut Independent-Set Farkas certificate giving

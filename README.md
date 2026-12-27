@@ -11,7 +11,7 @@ A self-contained structural theory, exact-rational verification suite, complete 
 
 - **Paper (PDF):** [`paper/acfc_frankl.pdf`](paper/acfc_frankl.pdf) (source: [`paper/acfc_frankl.tex`](paper/acfc_frankl.tex))
 - **Lean 4.37.1 Proof:** [`lean/ACFC.lean`](lean/ACFC.lean) (4,243 lines, 0 errors, 0 warnings)
-- **Chinese Technical Notes & Report:** [`NOTES_Cm3_and_Obstruction.md`](NOTES_Cm3_and_Obstruction.md), [`REPORT.md`](REPORT.md), [`HANDOFF.md`](HANDOFF.md)
+- **Chinese Technical Notes & Report:** [`NOTES_Cm3_and_Obstruction.md`](NOTES_Cm3_and_Obstruction.md), [`REPORT.md`](REPORT.md)
 
 ---
 

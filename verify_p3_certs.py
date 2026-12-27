@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent verifier & concrete anatomy explorer for Problem 3 (Frankl's Conjecture):
+Independent verifier & concrete anatomy explorer for Frankl's Union-Closed Sets Conjecture (AC-FC):
   1. Verifies the exact 2-cut Farkas refutation of k4_three_3sets (t* = -1/8) directly.
   2. Verifies AG(3,2) (14 affine planes in F_2^3) is Poonen-FC with w = (1/8)^8 by
      exhaustive check over all 2^8-node union-closed checks? (Re-runs Picard min-cut
@@ -12,7 +12,7 @@ Independent verifier & concrete anatomy explorer for Problem 3 (Frankl's Conject
        - Cyclic 3-sets in [7] (7 three-sets)
        - Cyclic 4-sets in [8] (8 four-sets)
        - Classic tight separating families (max_freq = 1/2) & avg(|A|) < n/2 families!
-  4. Saves /home/antigravity/conjecture_lab/p3_frankl_uc/results/p3_anatomy.json.
+  4. Saves results/p3_anatomy.json.
 """
 
 from __future__ import annotations
@@ -115,7 +115,7 @@ def verify_fano_and_ag32_closures() -> list:
 
 
 def main():
-    print("=== Independent Verification of Problem 3 Certificates & Anatomy ===")
+    print("=== Independent Verification of AC-FC Certificates & Anatomy ===")
     fk = verify_farkas_k4_three_3sets()
     print(f"  k4_three_3sets Farkas certificate verified: {fk}")
 

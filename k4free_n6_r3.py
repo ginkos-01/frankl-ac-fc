@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Round 3 Problem 3:
+Exact K_4^(3)-free AC-FC classification on [5] and [6]:
   1. Complete exact classification of ALL non-isomorphic K_4^(3)-free 3-uniform
      hypergraphs on [6] for m = 4, 5, 6, 7 using incremental S_6 canonical extension.
      Answers definitively whether m_min = 7 is the global minimum edge count for
