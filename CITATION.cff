@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this theory, Lean 4 formalization, or exact-arithmetic oracle in your work, please cite it using the metadata below."
+title: "Action-Closed Frankl-Complete Families: Pair-Digraph Circulations, Telescoping Potentials, Sharp Separation, and Complete Small Classifications"
+type: software
+authors:
+  - family-names: Kwok
+    given-names: Chun
+    alias: ginkos-01
+    affiliation: "Independent Researcher, Hong Kong"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/ginkos-01/frankl-ac-fc"
+url: "https://github.com/ginkos-01/frankl-ac-fc"
+keywords:
+  - frankl-conjecture
+  - union-closed-sets-conjecture
+  - poonen-fc
+  - action-closed-fc
+  - lean4
+  - formal-verification
+  - hypergraphs
+  - extremal-combinatorics
+preferred-citation:
+  type: article
+  title: "Action-Closed Frankl-Complete Families: Pair-Digraph Circulations, Telescoping Potentials, Sharp Separation, and Complete Small Classifications"
+  authors:
+    - family-names: Kwok
+      given-names: Chun
+      alias: ginkos-01
+      affiliation: "Independent Researcher, Hong Kong"
+  year: 2026
+  month: 12
+  url: "https://github.com/ginkos-01/frankl-ac-fc/blob/main/paper/acfc_frankl.pdf"
+  notes: "Research initiated in early 2024; formalized and completed in December 2026. All 19 main theorems verified in dependency-free Lean 4.37.1 (lean/ACFC.lean)."

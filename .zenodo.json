@@ -1,0 +1,30 @@
+{
+  "title": "Action-Closed Frankl-Complete Families: Pair-Digraph Circulations, Telescoping Potentials, Sharp Separation, and Complete Small Classifications",
+  "upload_type": "software",
+  "description": "Self-contained structural theory, exact-rational verification suite, complete K_4^(3)-free classifications (n <= 7, m <= 8), and dependency-free Lean 4.37.1 kernel formalization (19 main theorems, zero Mathlib, zero sorry, zero custom axioms, zero native_decide) of Action-Closed Frankl-Complete (AC-FC) families for Frankl's union-closed sets conjecture (1979). Research initiated in early 2024; formalized and completed in December 2026.",
+  "creators": [
+    {
+      "name": "Kwok, Chun",
+      "affiliation": "Independent Researcher, Hong Kong"
+    }
+  ],
+  "keywords": [
+    "Frankl's conjecture",
+    "union-closed sets conjecture",
+    "Poonen FC-families",
+    "action-closed FC",
+    "Lean 4",
+    "formal verification",
+    "hypergraphs",
+    "extremal combinatorics"
+  ],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ginkos-01/frankl-ac-fc",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

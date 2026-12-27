@@ -1,0 +1,366 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ACFC}{\mathrm{AC\text{-}FC}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title[Action-Closed FC-Families for Frankl's Conjecture]{Action-Closed Frankl-Complete Families:\\
+Pair-Digraph Circulations, Telescoping Potentials,\\
+Sharp Separation, and Complete Small Classifications}
+
+\author{Chun Kwok}
+\address{Independent Researcher, Hong Kong}
+\urladdr{https://github.com/ginkos-01/frankl-ac-fc}
+\date{December 2026}
+\subjclass[2020]{Primary 05D05; Secondary 05C65, 68V20}
+\keywords{Frankl's union-closed sets conjecture, Poonen FC-families, action-closed families, maximum-weight closure, hypergraphs, Lean~4 formalization}
+
+\emergencystretch=1.5em
+\begin{document}
+
+\begin{abstract}
+Frankl's union-closed sets conjecture (1979) asserts that every finite union-closed family $\cF \neq \{\emptyset\}$ contains an element belonging to at least $\frac{1}{2}|\cF|$ members. Poonen (1992) characterized when a finite configuration $\cB \subseteq 2^{[k]}$ guarantees Frankl's conjecture for all union-closed families containing it via non-negative weights $w \in \Delta_{k-1}$ satisfying $\sum_{S \in \cA}(w(S)-\frac{1}{2}) \ge 0$ for every \emph{union-closed} $\cB$-absorbing family $\cA \subseteq 2^{[k]}$.
+
+In this note we isolate and systematically study the strictly stronger linear-closure strengthening, which we call \emph{action-closed Frankl-complete} ($\ACFC$): internal union-closure $\cA \uplus \cA = \cA$ is dropped, leaving only the Picard maximum-weight closure condition $S \in \cA,\, B \in \cB \implies S \cup B \in \cA$. We prove five self-contained theorems (all formalized without \texttt{sorry}, custom axioms, or \texttt{native\_decide} in dependency-free Lean~4):
+\begin{enumerate}
+  \item A \emph{Balanced Pair-Digraph $\ACFC$ Theorem} yielding three infinite $K_4^{(3)}$-free $3$-uniform families: the $3$-regular uniform family $\cC_m^{(3)}$ ($k=2m$, $|\cB|=2m$, $m \ge 2$), the strictly non-uniform odd-vertex family $\cP_{2m+1}^{(3)}$ ($k=2m+1$, $|\cB|=2m+2$, $m \ge 3$), and the $6$-regular circulant family $\cH_{k,d}$ ($k \ge 7$, $|\cB|=2k$).
+  \item A \emph{Common-Vertex Separation Theorem} proving that any hypergraph on $[k]$ ($k \ge 4$) whose edges all share vertex $0$ and have size at least $3$ fails $\ACFC$ with exact gap $t^*_{\ACFC} \le -\frac{1}{2(k-2)}$ (tight for $\mathrm{star}_{k,3}$, $k=4,\dots,10$), rigorously separating polynomial-time Picard max-flow from standard Poonen-FC (where $\mathrm{star}_{k,3}$ is FC by Vaughan 2004).
+  \item Weight uniqueness and universal single-edge $\ACFC$-minimality of $\cC_m^{(3)}$ for all $m \ge 2$, via an explicit $(2m+2)$-cut independent-set Farkas certificate achieving $-\frac{1}{m(m+3)}$ on every vertex.
+  \item Strict non-uniformity, weight uniqueness, and universal single-edge $\ACFC$-minimality of $\cP_{2m+1}^{(3)}$ for all $m \ge 3$.
+  \item A $2$-pair telescoping potential theorem establishing the linear-size $4$-uniform $K_5^{(4)}$-free family $\cD_m^{(4)}$ ($k=2m$, $|\cB|=5m$, $m \ge 4$) with unique uniform weights and universal $\ACFC$ single-edge minimality, plus an odd-vertex non-uniform corollary $\cP_{2m+1}^{(4)}$ ($k=2m+1 \ge 11$, $|\cB|=5(m+1)$).
+\end{enumerate}
+Complementing these theorems, we report a complete exact classification of all non-isomorphic $K_4^{(3)}$-free $\ACFC$ $3$-graphs on $[5]$, $[6]$, and $[7]$ (up to $m=8$ edges). On $[7]$ with $m=8$, among $5{,}212$ non-isomorphic $K_4^{(3)}$-free $3$-graphs, exactly $2$ are inclusion-minimal $\ACFC$: $\cP_7^{(3)} \cong \cG_2^{(3)}$ and $\mathsf{df8} = \operatorname{cone}_x(C_6) \cup \{\{0,1,3\},\{2,4,5\}\}$, both strictly non-uniform with $w=(\frac{1}{4},(\frac{1}{8})^6)$. The family $\mathsf{df8}$ is also certified by a $79$-arc integer flow verified in the Lean~4 kernel.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Relationship to Standard Poonen-FC}
+
+A finite family $\cF \subseteq 2^X$ is \emph{union-closed} if $A, B \in \cF$ implies $A \cup B \in \cF$. Frankl's conjecture (1979) states that if $\cF$ is union-closed and $\cF \neq \{\emptyset\}$, then some element $x \in X$ belongs to at least $\frac{1}{2}|\cF|$ sets of $\cF$. For $w \in \Delta_{k-1} := \{w \in \R_{\ge 0}^k : \sum_{i=0}^{k-1} w_i = 1\}$ and $\cA \subseteq 2^{[k]}$, write $w(S) := \sum_{i \in S} w_i$ and
+\[
+  v_w(\cA) := \sum_{S \in \cA} \Bigl(w(S) - \tfrac{1}{2}\Bigr).
+\]
+For families $\cA, \cB \subseteq 2^{[k]}$, write $\cA \uplus \cB := \{S \cup B : S \in \cA,\, B \in \cB\}$. We call $\cA$ \emph{$\cB$-action-closed} (or simply \emph{$\cB$-closed}) if $S \in \cA$ and $B \in \cB$ imply $S \cup B \in \cA$.
+
+\begin{definition}[Standard Poonen-FC vs.\ Action-Closed FC]
+Let $\cB \subseteq 2^{[k]} \setminus \{\emptyset\}$.
+\begin{enumerate}
+  \item $\cB$ is \emph{standard Poonen-FC} \cite{Poonen1992} if there exists $w \in \Delta_{k-1}$ such that $v_w(\cA) \ge 0$ for every $\cA \subseteq 2^{[k]}$ that is \emph{both} union-closed ($\cA \uplus \cA = \cA$) and $\cB$-action-closed ($\cA \uplus \cB \subseteq \cA$).
+  \item $\cB$ is \emph{action-closed FC} ($\ACFC$) if there exists $w \in \Delta_{k-1}$ such that $v_w(\cA) \ge 0$ for \emph{every} $\cB$-action-closed family $\cA \subseteq 2^{[k]}$ (dropping the internal union-closure requirement $\cA \uplus \cA = \cA$).
+\end{enumerate}
+\end{definition}
+
+Clearly, $\ACFC \implies \text{standard Poonen-FC} \implies$ Frankl's conjecture holds for every finite family $\cG$ on $X \supseteq [k]$ that is closed under union with $\cB$ (in particular, every union-closed family containing $\cB$). Indeed, partitioning $\cG$ into fibers $\cA_R := \{S \subseteq [k] : S \cup R \in \cG\}$ over $R \subseteq X \setminus [k]$, each fiber $\cA_R$ is $\cB$-action-closed, so
+\[
+  \sum_{i=0}^{k-1} w_i \, |\{F \in \cG : i \in F\}| - \frac{1}{2}|\cG| = \sum_{R \subseteq X \setminus [k]} v_w(\cA_R) \ge 0,
+\]
+and some $i \in [k]$ must have frequency at least $\frac{1}{2}$ in $\cG$.
+
+\begin{remark}[Honest positioning against the literature]
+We emphasize what this paper does \emph{not} claim: it does not improve the universal frequency lower bound for Frankl's conjecture (which progressed from Gilmer~\cite{Gilmer2022} and Sawin~\cite{Sawin2022} at $\frac{3-\sqrt{5}}{2} \approx 0.381966$, to Liu~\cite{Liu2023} at $0.3823455$, to Costa--Sadhu~\cite{CostaSadhu2026} at $0.38288525$), nor does it improve computational thresholds for standard Poonen-FC (where Pulaj~\cite{Pulaj2019,Pulaj2021} combined cutting planes with exact rational integer programming and VIPR certificates to prove Morris's~\cite{Morris2006} $3$-sets conjecture $\mathrm{FC}(3,n) = \lfloor n/2 \rfloor + 1$, building on Poonen~\cite{Poonen1992}, Vaughan~\cite{Vaughan2003,Vaughan2004}, and Mari\'c--\v{Z}ivkovi\'c--Vu\v{c}i\'c~\cite{Maric2012}).
+
+Instead, the contribution here is a clean, completely formalized structural theory of the \emph{linear/max-flow strengthening} $\ACFC$:
+\begin{itemize}
+  \item Every positive $\ACFC$ certificate (Theorems~\ref{thm:bpd} and~\ref{thm:dm4}, and $\mathsf{df8}$) strictly implies standard Poonen-FC.
+  \item Every negative or minimality result (Theorems~\ref{thm:obstruction}, \ref{thm:cm3-min}, and~\ref{thm:podd3-min}, and Section~\ref{sec:census}) applies specifically to $\ACFC$, not to standard Poonen-FC.
+  \item Computationally, testing $\ACFC$ for fixed $w$ reduces to a single polynomial-time Picard maximum-weight closure (min-cut) computation on $2^{[k]}$. Theorem~\ref{thm:obstruction} explains quantitatively why this relaxation cannot replace exact integer programming when certifying standard Poonen-FC families such as $\mathrm{star}_{k,3}$.
+\end{itemize}
+\end{remark}
+
+\section{Balanced Pair-Digraph \texorpdfstring{$\ACFC$}{AC-FC} Theorem}\label{sec:bpd}
+
+\begin{theorem}[Balanced Pair-Digraph $\ACFC$ Theorem]\label{thm:bpd}
+Let $X$ be a finite set, $\cP \subseteq \binom{X}{2}$, and $D = (\cP, A)$ a directed graph on $\cP$ such that:
+\begin{enumerate}
+  \item For every arc $(P \to Q) \in A$, we have $P \cap Q = \emptyset$.
+  \item There exist arc weights $\alpha : A \to \R_{\ge 0}$, not all zero, satisfying flow conservation at every $P \in \cP$:
+  \[
+    \sum_{Q : (P \to Q) \in A} \alpha(P \to Q) = \sum_{Q : (Q \to P) \in A} \alpha(Q \to P) =: d(P).
+  \]
+\end{enumerate}
+Define the $3$-uniform hypergraph $\cB(D) := \{P \cup \{x\} : (P \to Q) \in A,\, x \in Q\}$. Then $\cB(D)$ is $\ACFC$ (hence standard Poonen-FC) with explicit weights
+\[
+  w_v := \frac{\sum_{P \in \cP : v \in P} d(P)}{2 \sum_{P \in \cP} d(P)} \qquad (v \in X).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\cA \subseteq 2^X$ be any $\cB(D)$-action-closed family. Fix an arc $(P \to Q) \in A$, write $Q = \{x_1, x_2\}$, and define $c_{P \to Q}(S) := \ind_{P \subseteq S} - \ind_{Q \cap S = \emptyset} \in \{-1, 0, +1\}$. Partition $\cA$ into fibers $\cA_R := \{S \in \cA : S \setminus (P \cup Q) = R\}$ over $R \subseteq X \setminus (P \cup Q)$.
+
+In $\cA_R$, the value $c_{P \to Q}(S) = -1$ occurs precisely when $S = R \cup U$ with $U \subsetneq P$ and $S \cap Q = \emptyset$, so there are at most $3$ such sets. If $\cA_R$ contains at least one such set $S$, closure under $P \cup \{x_1\}, P \cup \{x_2\} \in \cB(D)$ forces all three distinct sets
+\[
+  R \cup P \cup \{x_1\}, \qquad R \cup P \cup \{x_2\}, \qquad R \cup P \cup Q
+\]
+into $\cA_R$, and each satisfies $c_{P \to Q} = +1$. Hence $\sum_{S \in \cA_R} c_{P \to Q}(S) \ge 0$ for every $R$, and summing over $R$ yields $\sum_{S \in \cA} c_{P \to Q}(S) \ge 0$.
+
+Multiplying by $\alpha(P \to Q) \ge 0$, summing over all $(P \to Q) \in A$, and applying flow conservation gives
+\[
+  0 \le \sum_{S \in \cA} \sum_{P \in \cP} d(P)\bigl(\ind_{P \subseteq S} - \ind_{P \cap S = \emptyset}\bigr)
+    = \sum_{S \in \cA} \sum_{P \in \cP} d(P)\bigl(|S \cap P| - 1\bigr)
+    = \Bigl(2\sum_{P \in \cP} d(P)\Bigr) v_w(\cA),
+\]
+where the identity $\ind_{P \subseteq S} - \ind_{P \cap S = \emptyset} = |S \cap P| - 1$ holds because $|P| = 2$. Clearly $w_v \ge 0$ and $\sum_{v \in X} w_v = 1$.
+\end{proof}
+
+\begin{corollary}[Three infinite $K_4^{(3)}$-free $\ACFC$ families]\label{cor:bpd-families}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Cyclic blow-up $\cC_m^{(3)}$ ($m \ge 2$):} On $[2m]$, take $P_i = \{2i, 2i+1\}$ with the directed cycle $P_0 \to P_1 \to \dots \to P_{m-1} \to P_0$ and $\alpha \equiv 1$. Then $|\cB| = 2m$ ($3$-regular), $\cC_m^{(3)}$ is $\ACFC$ with uniform weights $w_v = \frac{1}{2m}$, and is $K_4^{(3)}$-free for all $m \ge 3$.
+  \item \emph{Pinched odd-vertex family $\cP_{2m+1}^{(3)}$ ($m \ge 3$):} On $[2m+1]$, take the $(m+1)$-cycle $P_0 \to P_1 \to \dots \to P_m \to P_0$ with $P_0 = \{0,1\}$, $P_1 = \{3,4\}$, $P_2 = \{0,2\}$, and $P_j = \{2j-1, 2j\}$ ($3 \le j \le m$), $\alpha \equiv 1$. Since $m \ge 3$, $P_0$ and $P_2$ are non-adjacent, so $|\cB| = 2m+2$, $\cP_{2m+1}^{(3)}$ is $K_4^{(3)}$-free, and is $\ACFC$ with $w_0 = \frac{1}{m+1}$ and $w_i = \frac{1}{2(m+1)}$ ($i \ge 1$).
+  \item \emph{Circulant $6$-regular family $\cH_{k,d}$ ($k \ge 7$, $3 \le d \le k-3$):} On $\Z/k\Z$, take $P_i = \{i, i+1\}$ and arcs $P_i \to P_{i+d}$ with $\alpha \equiv 1$. Then $|\cB| = 2k$ and $\cH_{k,d}$ is uniform $\ACFC$ with $w_v = \frac{1}{k}$.
+\end{enumerate}
+\end{corollary}
+
+\section{Common-Vertex Separation from Standard Poonen-FC}\label{sec:obstruction}
+
+\begin{theorem}[Generalized Common-Vertex Obstruction]\label{thm:obstruction}
+Let $k \ge 4$ and let $\cB \subseteq 2^{[k]}$ be any hypergraph whose every edge contains vertex $0$ and has cardinality at least $3$ (in particular, all stars $\mathrm{star}_{k,r}$ for $r \ge 3$). Define
+\begin{align*}
+  \cA_1 &:= 2^{[k]} \setminus \bigl(\{\{0,i\} : 1 \le i \le k-1\} \cup \{[k] \setminus \{0\}\}\bigr), \\
+  \cA_2 &:= 2^{[k]} \setminus \bigl(\{[k] \setminus \{0,i\} : 1 \le i \le k-1\} \cup \{[k] \setminus \{0\}\}\bigr).
+\end{align*}
+Then $\cA_1$ and $\cA_2$ are $\cB$-action-closed, and for every $w \in \Delta_{k-1}$,
+\[
+  v_w(\cA_1) = -(k-3)w_0 + \frac{k-4}{2}, \qquad v_w(\cA_2) = (k-1)w_0 - \frac{k-2}{2}.
+\]
+Setting $\lambda_1 = \frac{k-1}{2(k-2)}$ and $\lambda_2 = \frac{k-3}{2(k-2)}$ yields
+\[
+  \min\bigl(v_w(\cA_1),\, v_w(\cA_2)\bigr) \le \lambda_1 v_w(\cA_1) + \lambda_2 v_w(\cA_2) = -\frac{1}{2(k-2)} < 0.
+\]
+Hence $\cB$ is never $\ACFC$.
+\end{theorem}
+
+\begin{proof}
+For any $S \subseteq [k]$ and $B \in \cB$, the union $S \cup B$ contains $0$ and satisfies $|(S \cup B) \setminus \{0\}| \ge 2$, so it cannot belong to the omitted sets of $\cA_1$ (each either avoids $0$ or has size $2$) or of $\cA_2$ (each avoids $0$). Hence both $\cA_1$ and $\cA_2$ are $\cB$-action-closed. Since $v_w(2^{[k]}) = 0$, we compute $v_w(\cA_j) = -v_w(2^{[k]} \setminus \cA_j)$:
+\begin{align*}
+  v_w(2^{[k]}\setminus\cA_1) &= (k-1)w_0 + (1-w_0) + (1-w_0) - \frac{k}{2} = (k-3)w_0 - \frac{k-4}{2}, \\
+  v_w(2^{[k]}\setminus\cA_2) &= (k-1)(1-w_0) - \frac{k}{2} = -(k-1)w_0 + \frac{k-2}{2},
+\end{align*}
+giving the stated identities. The convex combination cancels $w_0$ and equals $-\frac{1}{2(k-2)}$.
+\end{proof}
+
+Exact $1$-dimensional Picard min-cut computations confirm that $t^*_{\ACFC}(\mathrm{star}_{k,3}) = -\frac{1}{2(k-2)}$ is tight for $k = 4, \dots, 10$, while $\mathrm{star}_{k,4}$ ($k=5,\dots,9$) and $\mathrm{star}_{k,5}$ ($k=6,\dots,9$) are strictly more negative by factors of $7.0\times$--$11.7\times$ and $22.7\times$--$65.8\times$, respectively. Since $\mathrm{star}_{k,3}$ is standard Poonen-FC by Vaughan~\cite{Vaughan2004}, Theorem~\ref{thm:obstruction} gives a sharp quantitative separation between $\ACFC$ and standard Poonen-FC.
+
+\section{Weight Uniqueness and Universal \texorpdfstring{$\ACFC$}{AC-FC} Edge-Minimality}\label{sec:min}
+
+\begin{lemma}[Independent-Set Lemma]\label{lem:indep}
+If $\cB \subseteq 2^{[k]}$ is $\ACFC$ with weights $w \in \Delta_{k-1}$ and $T \subseteq [k]$ contains no edge of $\cB$, then $\cA = 2^{[k]} \setminus \{T\}$ is $\cB$-action-closed and $v_w(\cA) = \frac{1}{2} - w(T) \ge 0$, so $w(T) \le \frac{1}{2}$.
+\end{lemma}
+
+\begin{theorem}[Uniqueness and $\ACFC$ Edge-Minimality of $\cC_m^{(3)}$]\label{thm:cm3-min}
+Let $m \ge 2$ and write $P_i = \{a_i, b_i\} = \{2i, 2i+1\}$ on $[2m]$.
+\begin{enumerate}
+  \item The unique $\ACFC$ weight vector for $\cC_m^{(3)}$ is the uniform vector $w_v = \frac{1}{2m}$.
+  \item For every edge $e \in \cC_m^{(3)}$, the family $\cC_m^{(3)} \setminus \{e\}$ is not $\ACFC$; in fact, $t^*_{\ACFC}(\cC_m^{(3)} \setminus \{e\}) \le -\frac{1}{m(m+3)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every transversal picking one vertex from each $P_i$ is $\cC_m^{(3)}$-independent; pairing it with its complement forces $w(S) = \frac{1}{2}$ for all transversals, hence $w(a_i) = w(b_i) =: u_i$ and $\sum_{i=0}^{m-1} u_i = \frac{1}{2}$. For each $j \in \Z/m\Z$, the set $P_j \cup \{a_i : i \notin \{j, j+1\}\}$ is $\cC_m^{(3)}$-independent, so Lemma~\ref{lem:indep} gives $2u_j + \sum_{i \notin \{j,j+1\}} u_i \le \frac{1}{2}$, i.e.\ $u_j \le u_{j+1}$. Cycling around $\Z/m\Z$ forces $u_0 = \dots = u_{m-1} = \frac{1}{2m}$.
+
+(2) By edge-transitivity, assume $e = P_0 \cup \{a_1\}$. Consider the following $2m+2$ sets, each readily checked to contain no edge of $\cC_m^{(3)} \setminus \{e\}$:
+\begin{align*}
+  T_0^{(a)} &= P_0 \cup \{a_1\} \cup \{a_i : i \ge 2\}, & T_0^{(b)} &= P_0 \cup \{a_1\} \cup \{b_i : i \ge 2\} & (\lambda &= \tfrac{m}{m(m+3)}), \\
+  U^{(a)} &= \{b_1\} \cup \{a_i : i \neq 1\}, & U^{(b)} &= \{b_1\} \cup \{b_i : i \neq 1\} & (\lambda &= \tfrac{m}{m(m+3)}), \\
+  T_j^{(a)} &= P_j \cup \{a_i : i \notin \{j,j+1\}\}, & T_j^{(b)} &= P_j \cup \{b_i : i \notin \{j,j+1\}\} & (\lambda &= \tfrac{j}{m(m+3)},\; 1 \le j \le m-1).
+\end{align*}
+The weights sum to $\frac{4m + 2\sum_{j=1}^{m-1} j}{m(m+3)} = \frac{m(m+3)}{m(m+3)} = 1$. For every vertex $v \in [2m]$, direct counting shows that the weighted indicator $\sum_T \lambda_T (\frac{1}{2} - \ind_{v \in T})$ equals exactly $-\frac{1}{m(m+3)}$:
+\begin{itemize}
+  \item $v \in P_0$: lies in $T_0^{(a)}, T_0^{(b)}$ (weight $2m$), one of $U^{(a)}, U^{(b)}$ ($m$), and one of $T_j^{(a)}, T_j^{(b)}$ for each $1 \le j \le m-2$ ($j$), totaling $2m + m + \frac{(m-2)(m-1)}{2} = \frac{m^2+3m+2}{2}$, so $\frac{1}{2} - \frac{m^2+3m+2}{2m(m+3)} = -\frac{1}{m(m+3)}$.
+  \item $v = a_1$: lies in $T_0^{(a)}, T_0^{(b)}, T_1^{(a)}, T_1^{(b)}$, and $T_j^{(a)}$ for $2 \le j \le m-1$, totaling $2m + 2 + \frac{(m-1)m}{2} - 1 = \frac{m^2+3m+2}{2}$.
+  \item $v = b_1$: lies in $U^{(a)}, U^{(b)}, T_1^{(a)}, T_1^{(b)}$, and $T_j^{(b)}$ for $2 \le j \le m-1$, totaling $\frac{m^2+3m+2}{2}$.
+  \item $v = a_r$ ($2 \le r \le m-1$): lies in $T_0^{(a)}, U^{(a)}, T_r^{(a)}, T_r^{(b)}$, and $T_j^{(a)}$ for $j \in \{1,\dots,m-1\}\setminus\{r-1, r\}$, totaling $2m + 2r + \frac{(m-1)m}{2} - (2r-1) = \frac{m^2+3m+2}{2}$.
+\end{itemize}
+By symmetry between $a_i$ and $b_i$, every vertex $v \in [2m]$ has weighted value $-\frac{1}{m(m+3)}$. Applying Lemma~\ref{lem:indep} gives a contradiction for any $w \in \Delta_{2m-1}$.
+\end{proof}
+
+\begin{theorem}[Non-Uniformity, Uniqueness, and $\ACFC$ Minimality of $\cP_{2m+1}^{(3)}$]\label{thm:podd3-min}
+Let $m \ge 3$ and let $J := \{1, 3, \dots, m\}$ with $P_j = \{a_j, b_j\}$ in $\cP_{2m+1}^{(3)}$.
+\begin{enumerate}
+  \item \emph{Strict non-uniformity:} $T_{\mathrm{nu}} := \{1, 2\} \cup \{a_j : j \in J\}$ is $\cP_{2m+1}^{(3)}$-independent of size $m+1$, so $w_{\mathrm{unif}}(T_{\mathrm{nu}}) = \frac{m+1}{2m+1} > \frac{1}{2}$ and $\cP_{2m+1}^{(3)}$ is not uniform $\ACFC$.
+  \item \emph{Weight uniqueness:} The unique $\ACFC$ weights for $\cP_{2m+1}^{(3)}$ are $w_0 = \frac{1}{m+1}$ and $w_i = \frac{1}{2(m+1)}$ ($i \ge 1$).
+  \item \emph{Universal $\ACFC$ edge-minimality:} For every edge $e \in \cP_{2m+1}^{(3)}$, the family $\cP_{2m+1}^{(3)} \setminus \{e\}$ is not $\ACFC$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Immediate from Lemma~\ref{lem:indep}. (2) Every transversal choosing $\{0\}$ or $\{1,2\}$ together with one vertex per $P_j$ ($j \in J$) is independent, and complements pair $\{0\}$ with $\{1,2\}$; hence $w_0 = w_1 + w_2$ and $w(a_j) = w(b_j) =: u_j$ for all $j \in J$, with $w_0 + \sum_{j \in J} u_j = \frac{1}{2}$. The independent sets
+\begin{align*}
+  S_0 &= \{0,1\}\cup\{a_3,\dots,a_m\}, &
+  S_1 &= P_1\cup\{1\}\cup\{a_3,\dots,a_m\}, \\
+  S_2 &= \{0,2\}\cup\{a_1,a_4,\dots,a_m\}, &
+  S_m &= P_m\cup\{2\}\cup\{a_i : i \in J \setminus \{m\}\},
+\end{align*}
+and $S_j = P_j \cup \{0\} \cup \{a_i : i \in J \setminus \{j, j+1\}\}$ for $3 \le j \le m-1$, which via Lemma~\ref{lem:indep} the cyclic chain $w_1 \le u_1 \le w_2 \le u_3 \le \dots \le u_m \le w_1$, forcing $w_1 = w_2 = u_j = \frac{1}{2(m+1)}$ and $w_0 = \frac{1}{m+1}$.
+
+(3) Fix any deleted edge $e = P_{\mathrm{src}} \cup \{x\}$ ($x \in P_{\mathrm{dst}}$). None of the uniqueness sets in (2) uses $e$ (they are independent even in the full family $\cP_{2m+1}^{(3)}$), so any feasible $\ACFC$ weight vector for $\cP_{2m+1}^{(3)} \setminus \{e\}$ must still equal $w$. Yet each of the five arc types admits an explicit $(\cP_{2m+1}^{(3)} \setminus \{e\})$-independent set $T^*(e)$ of weight $w(T^*(e)) = \frac{1}{2} + \frac{1}{2(m+1)} > \frac{1}{2}$:
+\begin{itemize}
+  \item $(P_0 \to P_1)$: $T^*(e) = \{0,1,x\} \cup \{a_3,\dots,a_m\}$.
+  \item $(P_1 \to P_2)$: $P_1 \cup \{0\} \cup \{a_3,\dots,a_m\}$ if $x=0$; $P_1 \cup \{1,2\} \cup \{a_3,\dots,a_m\}$ if $x=2$.
+  \item $(P_2 \to P_3)$: $T^*(e) = \{0,2,x,a_1\} \cup \{a_4,\dots,a_m\}$.
+  \item $(P_j \to P_{j+1},\, 3 \le j \le m-1)$: $T^*(e) = P_j \cup \{x,0\} \cup \{a_i : i \in J \setminus \{j, j+1\}\}$.
+  \item $(P_m \to P_0)$: $P_m \cup \{0\} \cup \{a_i : i \in J \setminus \{m\}\}$ if $x=0$; $P_m \cup \{1,2\} \cup \{a_i : i \in J \setminus \{m\}\}$ if $x=1$.
+\end{itemize}
+Each contradicts Lemma~\ref{lem:indep}.
+\end{proof}
+
+\section{Higher-Uniformity Telescoping Potentials (\texorpdfstring{$r = 4, 5$}{r = 4, 5})}\label{sec:higher}
+
+\begin{theorem}[$2$-Pair Telescoping $\ACFC$ Theorem for $r = 4$]\label{thm:dm4}
+Let $m \ge 3$, $X = [2m]$, and $P_i = \{a_i, b_i\} = \{2i, 2i+1\}$ ($i \in \Z/m\Z$). Define the $4$-uniform hypergraph ($5m$ edges)
+\[
+  \cD_m^{(4)} := \bigl\{P_i \cup P_{i+1} : i \in \Z/m\Z\bigr\} \cup \bigl\{P_i \cup \{x,y\} : i \in \Z/m\Z,\; x \in P_{i+1},\; y \in P_{i+2}\bigr\}.
+\]
+Then:
+\begin{enumerate}
+  \item $\cD_m^{(4)}$ is uniform $\ACFC$ ($w_v = \frac{1}{2m}$), and is $K_5^{(4)}$-free for all $m \ge 4$ ($\cD_3^{(4)} = K_6^{(4)}$).
+  \item Its unique $\ACFC$ weight vector is uniform, and $\cD_m^{(4)} \setminus \{e\}$ is not $\ACFC$ for every edge $e \in \cD_m^{(4)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For $S \subseteq X$ write $s_j := |S \cap P_j| \in \{0,1,2\}$, define the $2$-pair potential $\phi(s_0, s_1) := -\ind_{s_0 = 0 \text{ or } (s_0,s_1) = (1,0)}$, and set
+\[
+  c_i(S) := (s_i - 1) + \phi(s_{i+1}, s_{i+2}) - \phi(s_i, s_{i+1}) = \ind_{s_i = 2 \text{ or } (s_i,s_{i+1})=(1,0)} - \ind_{s_{i+1} = 0 \text{ or } (s_{i+1},s_{i+2})=(1,0)}.
+\]
+Fix $i$ and partition any $\cD_m^{(4)}$-action-closed family $\cA$ into $64$-element fibers $\cA_R$ over $R \subseteq X \setminus (P_i \cup P_{i+1} \cup P_{i+2})$. Inside each fiber, write sets as triples $(U_0, U_1, U_2) \subseteq P_i \times P_{i+1} \times P_{i+2}$. There are exactly $10$ sets with $c_i = -1$ and $10$ sets with $c_i = +1$ (all having $U_0 = P_i$).
+\begin{itemize}
+  \item If $(\emptyset, \emptyset, \emptyset) \in \cA_R$, the $5$ generators $P_i \cup P_{i+1}$ and $P_i \cup \{x,y\}$ ($x \in P_{i+1}, y \in P_{i+2}$) force all $10$ positive sets into $\cA_R$, so $\sum_{S \in \cA_R} c_i(S) \ge 0$.
+  \item Otherwise, the remaining $9$ negative sets split into $5$ buckets whose forced positive targets are pairwise disjoint (leaving $(P_i, P_{i+1}, \emptyset)$ unused):
+  \begin{enumerate}
+    \item $\{(U_0, \{a_{i+1}\}, \emptyset) : U_0 \subsetneq P_i\}$ (at most $3$) $\to$ $\{(P_i, \{a_{i+1}\}, V_2) : V_2 \neq \emptyset\}$ ($3$ sets);
+    \item $\{(U_0, \{b_{i+1}\}, \emptyset) : U_0 \subsetneq P_i\}$ (at most $3$) $\to$ $\{(P_i, \{b_{i+1}\}, V_2) : V_2 \neq \emptyset\}$ ($3$ sets);
+    \item $(\emptyset, \emptyset, \{a_{i+2}\}) \to (P_i, P_{i+1}, \{a_{i+2}\})$;
+    \item $(\emptyset, \emptyset, \{b_{i+2}\}) \to (P_i, P_{i+1}, \{b_{i+2}\})$;
+    \item $(\emptyset, \emptyset, P_{i+2}) \to (P_i, P_{i+1}, P_{i+2})$.
+  \end{enumerate}
+\end{itemize}
+Thus $\sum_{S \in \cA_R} c_i(S) \ge 0$ for every fiber $R$. Summing over $R$ and then over $i \in \Z/m\Z$ telescopes $\phi$ away, yielding $0 \le \sum_{S \in \cA} \sum_{i=0}^{m-1} (|S \cap P_i| - 1) = 2m \cdot v_w(\cA)$.
+
+(2) The exact same independent sets as in Theorem~\ref{thm:cm3-min}(1) are $\cD_m^{(4)}$-independent (every edge contains a full pair $P_i$ plus at least two vertices outside $P_i$), forcing unique uniform weights $w_v = \frac{1}{2m}$ even after deleting any edge. Deleting Type~1 edge $e_1 = P_0 \cup P_1$ leaves $T_1^* = P_0 \cup P_1 \cup \{a_3, \dots, a_{m-1}\}$ independent of size $m+1$; deleting Type~2 edge $e_2 = P_0 \cup \{a_1, a_2\}$ leaves $T_2^* = P_0 \cup \{a_1, a_2, \dots, a_{m-1}\}$ independent of size $m+1$. Both satisfy $w(T^*) = \frac{m+1}{2m} > \frac{1}{2}$, contradicting Lemma~\ref{lem:indep}.
+\end{proof}
+
+\begin{corollary}[Odd-vertex non-uniform $4$-uniform family $\cP_{2m+1}^{(4)}$]\label{cor:podd4}
+For $m \ge 5$ ($k = 2m+1 \ge 11$), place $P_0=\{0,1\}$, $P_1=\{3,4\}$, $P_2=\{5,6\}$, $P_3=\{0,2\}$, and $P_j=\{2j-1,2j\}$ ($4 \le j \le m$) on an $(m+1)$-cycle. Every consecutive triple $(P_i, P_{i+1}, P_{i+2})$ is pairwise disjoint, so the same $64$-element fiber inequality proves that the resulting $5(m+1)$-edge $4$-uniform hypergraph $\cP_{2m+1}^{(4)}$ is $\ACFC$ with $w_0 = \frac{1}{m+1}$ and $w_i = \frac{1}{2(m+1)}$ ($i \ge 1$). It is strictly non-uniform via $T_{\mathrm{nu}} = \{1,2\} \cup \{a_j : j \in \{1,2,4,\dots,m\}\}$ ($w_{\mathrm{unif}}(T_{\mathrm{nu}}) = \frac{m+1}{2m+1} > \frac{1}{2}$).
+\end{corollary}
+
+\begin{remark}[$r = 5$ and complete thresholds]
+Exact integer Dinic computations (\texttt{higher\_unif\_r6.py}) verify that the analogous $14m$-edge $5$-uniform cyclic blow-up $\cD_m^{(5)}$ satisfies $v_w = 0$ at $m=4$ ($k=8, |\cB|=56$) and $m=5$ ($k=10, |\cB|=70$), and that for complete $r$-uniform hypergraphs, $K_{2r-2}^{(r)}$ is uniform $\ACFC$ while $K_{2r-3}^{(r)}$ fails for $r = 3, 4, 5$.
+\end{remark}
+
+\section{Complete \texorpdfstring{$K_4^{(3)}$}{K4^(3)}-Free \texorpdfstring{$\ACFC$}{AC-FC} Classifications (\texorpdfstring{$n \le 7$, $m \le 8$}{n <= 7, m <= 8})}\label{sec:census}
+
+Using incremental $S_k$ canonical generation with exact 1-WL color refinement (\texttt{k4free\_n6\_r3.py}, \texttt{k4free\_n7\_gen.cpp}), exact integer Dinic pre-screening, and an exact rational cutting-plane oracle (\texttt{poonen\_fc\_oracle.py}, \texttt{screen\_n7\_exact.py}, \texttt{screen\_n7\_m8\_exact.py}) completing with zero errors and zero cut-limit timeouts, we obtain Table~\ref{tab:census}. As an independent check, the number of $[7]$-graphs with an isolated vertex matches the $[6]$-census identically for all $m = 2, \dots, 8$: $3, 7, 20, 41, 86, 138, 188$.
+
+\begin{table}[ht]
+\centering
+\caption{Complete exact $K_4^{(3)}$-free $\ACFC$ classification for $n \le 7$ and $m \le 8$.}
+\label{tab:census}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n$ & $m$ & Total non-iso & $\delta \ge 1$ & No apex & $\ACFC$ & Minimal & Uniform minimal \\
+\midrule
+$5$ & $4$--$7$ & $15$ & -- & -- & $0$ & $0$ & $0$ \\
+$6$ & $4$--$5$ & $61$ & -- & -- & $0$ & $0$ & $0$ \\
+$6$ & $6$ & $86$ & -- & -- & $1$ & $1$ & $1$ ($\cC_3^{(3)}$) \\
+$6$ & $7$ & $138$ & -- & -- & $5$ & $3$ & $3$ \\
+$7$ & $6$ & $495$ & $409$ & $394$ & $0$ & $0$ & $0$ \\
+$7$ & $7$ & $1{,}688$ & $1{,}550$ & $1{,}530$ & $2$ & $0$ & $0$ \\
+$7$ & $8$ & $5{,}212$ & $5{,}024$ & $5{,}002$ & $54$ & $2$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $n = 7$ and $m = 7$, both $\ACFC$ families are simply $\cC_3^{(3)}$ plus a single pendant edge ($w_0 = 0$). For $n = 7$ and $m = 8$, among all $54$ $\ACFC$ families, $52$ are single-edge reducible to smaller $\ACFC$ families, and \emph{exactly two} are inclusion-minimal. Remarkably, both share the degree sequence $(3,3,3,3,3,3,6)$, the apex-doubled weight vector $w = (\frac{1}{8},\dots,\frac{1}{8},\frac{1}{4})$, and uniform min-cut $-\frac{9}{14}$:
+\begin{enumerate}
+  \item $\cP_7^{(3)} \cong \cG_2^{(3)} = \operatorname{cone}_x(2 \times C_3) \cup \{\{0,1,3\},\{2,4,5\}\}$ ($|\mathrm{Aut}| = 8$), proved $\ACFC$ by Theorem~\ref{thm:bpd}.
+  \item $\mathsf{df8} = \operatorname{cone}_x(C_6) \cup \{\{0,1,3\},\{2,4,5\}\}$ ($|\mathrm{Aut}| = 12$, link of $x=6$ is the $6$-cycle $0$--$2$--$1$--$5$--$3$--$4$--$0$ with bipartition triples added), whose $8$ single-edge deletions are all non-$\ACFC$ (triangles: $t^*_{\ACFC} = -\frac{47}{185872}$; cone edges: $t^*_{\ACFC} = -\frac{107}{2311}$).
+\end{enumerate}
+
+The first example also embeds into the cone-over-triangles family $\cG_m^{(3)} = \operatorname{cone}_x(m \times C_3) \cup \{T_0,\dots,T_{m-1}\}$ ($k=3m+1$, $|\cB|=4m$, $w_x=\frac{1}{4}$, $w_{v\neq x}=\frac{1}{4m}$), verified to be $K_4^{(3)}$-free and strictly non-uniform $\ACFC$ at $m=2,3,4$.
+
+\section{Lean~4 Kernel Formalization and Reproducibility}\label{sec:lean}
+
+To eliminate any reliance on unverified human or AI prose, we provide a completely dependency-free Lean~4.37.1 formalization (\texttt{lean/ACFC.lean}, no Mathlib required) containing zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}. The file formally verifies all $19$ main theorems:
+\begin{sloppypar}
+\begin{itemize}
+  \item Definitions of \texttt{ACFC}, \texttt{StandardPoonenFC}, \texttt{acfc\_implies\_standard\_poonen\_fc}, and the fiber-decomposition bridge \texttt{acfc\_implies\_frankl};
+  \item Lemma~\ref{lem:indep} (\texttt{indep\_set\_bound}) and integer flow soundness (\texttt{flow\_soundness});
+  \item Theorem~\ref{thm:bpd} (\texttt{balanced\_pair\_digraph\_acfc}) and all-parameter corollaries \texttt{Cm3\_is\_ACFC} ($m \ge 2$) and \texttt{PinchedOdd3\_is\_ACFC} ($m \ge 3$);
+  \item Theorem~\ref{thm:obstruction} (\texttt{common\_vertex\_not\_ACFC}, all $k \ge 4$);
+  \item Theorem~\ref{thm:cm3-min} (\texttt{Cm3\_weight\_unique}, \texttt{Cm3\_edge\_minimal}, all $m \ge 2$);
+  \item Theorem~\ref{thm:podd3-min} (all $m \ge 3$): \texttt{PinchedOdd3\_strictly\_nonuniform},\\ \texttt{PinchedOdd3\_weight\_unique}, and \texttt{PinchedOdd3\_edge\_minimal};
+  \item Theorem~\ref{thm:dm4} (all $m \ge 3$): \texttt{four\_unif\_fiber\_nonneg}, \texttt{Dm4\_is\_ACFC},\\ \texttt{Dm4\_weight\_unique}, and \texttt{Dm4\_edge\_minimal};
+  \item Corollary~\ref{cor:podd4} (all $m \ge 5$): \texttt{PinchedOdd4\_is\_ACFC};
+  \item \texttt{df8\_is\_ACFC}, verified via pure kernel reduction (\texttt{decide}) of a $79$-arc integer flow certificate on $2^7 = 128$ states (relabelled with $A=\{0,1,2\}$, $B=\{3,4,5\}$, $x=6$; the half-scaled capacities in $\{1,2\}$ from \texttt{results/df8\_flow\_cert.json} are doubled in \texttt{df8ArcsScaled} to match the integer value function $2w(S)-8$ in \texttt{flow\_soundness}).
+\end{itemize}
+\end{sloppypar}
+Executing \texttt{bash verify\_all.sh} runs all Python exact-arithmetic verification scripts, a static purity check on \texttt{lean/ACFC.lean}, and \texttt{lean lean/ACFC.lean} (including \texttt{\#print axioms} checks confirming that all $19$ theorems depend only on standard Lean kernel axioms).
+
+\section*{Acknowledgments}
+Research initiated in early 2024; formalized and completed in December 2026. The author acknowledges AI assistance in computational exploration, manuscript preparation, and Lean~4 formalization; all $19$ main theorems are independently verified by the Lean~4.37.1 kernel (\texttt{lean/ACFC.lean}) without Mathlib, \texttt{sorry}, custom axioms, or \texttt{native\_decide}. The source code, exact-arithmetic certificates, and Lean formalization are publicly available at \url{https://github.com/ginkos-01/frankl-ac-fc}.
+
+\begin{thebibliography}{99}
+\bibitem{Poonen1992}
+B.~Poonen, \emph{Union-closed families}, J.\ Combin.\ Theory Ser.\ A \textbf{59} (1992), 253--268.
+
+\bibitem{Vaughan2003}
+T.~P.~Vaughan, \emph{Families implying the Frankl conjecture}, European J.\ Combin.\ \textbf{24} (2003), 501--510.
+
+\bibitem{Vaughan2004}
+T.~P.~Vaughan, \emph{A note on the union-closed sets conjecture}, J.\ Combin.\ Math.\ Combin.\ Comput.\ \textbf{45} (2003), 95--108; and \emph{More on $3$-sets in union-closed families}, preprint (2004).
+
+\bibitem{Morris2006}
+R.~Morris, \emph{FC-families and improved bounds for Frankl's conjecture}, European J.\ Combin.\ \textbf{27} (2006), 269--282.
+
+\bibitem{Maric2012}
+F.~Mari\'c, M.~\v{Z}ivkovi\'c, and B.~Vu\v{c}i\'c, \emph{Formalizing Frankl's conjecture: FC-families}, in \emph{Intelligent Computer Mathematics}, LNAI \textbf{7362}, Springer (2012), 248--263.
+
+\bibitem{BruhnSchaudt2015}
+H.~Bruhn and O.~Schaudt, \emph{The journey of the union-closed sets conjecture}, Graphs Combin.\ \textbf{31} (2015), 2043--2074.
+
+\bibitem{Pulaj2019}
+J.~Pulaj, \emph{Cutting planes for families implying Frankl's conjecture}, Math.\ Comp.\ \textbf{89} (2020), 829--857 (arXiv:1702.05947).
+
+\bibitem{Pulaj2021}
+J.~Pulaj, \emph{Characterizing $3$-sets in union-closed families}, Exp.\ Math.\ \textbf{32} (2023), 1--15 (arXiv:1903.02317).
+
+\bibitem{Gilmer2022}
+J.~Gilmer, \emph{A constant lower bound for the union-closed sets conjecture}, arXiv:2211.09055 (2022).
+
+\bibitem{Sawin2022}
+W.~Sawin, \emph{An improved lower bound for the union-closed sets conjecture}, arXiv:2211.11504 (2022).
+
+\bibitem{Liu2023}
+J.~Liu, \emph{Improving the lower bound for the union-closed sets conjecture via conditionally IID coupling}, arXiv:2306.08824 (2023).
+
+\bibitem{CostaSadhu2026}
+S.~Costa and A.~Sadhu, \emph{Beyond Liu's $0.382709$ threshold for the union-closed sets conjecture}, arXiv:2610.02295 (2026).
+\end{thebibliography}
+
+\end{document}

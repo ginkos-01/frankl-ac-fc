@@ -1,0 +1,465 @@
+{
+  "boppana": {
+    "phi": 1.618033988749895,
+    "boppana_const_phi_over_2": 0.8090169943749475,
+    "equality_point_alpha": 0.6180339887498948,
+    "universal_freq_bound_3_minus_sqrt5_over_2": 0.3819660112501052,
+    "grid_size": "400x400",
+    "min_grid_slack": 5.828038218691489e-08,
+    "min_grid_point": [
+      0.6175,
+      0.6175
+    ],
+    "exact_slack_at_phi_inv": 0.0,
+    "verified": true
+  },
+  "k_fold_iid": [
+    {
+      "k": 2,
+      "alpha_k": 0.618033989,
+      "freq_at_alpha_k": 0.381966011,
+      "R_k_at_alpha_k": 0.809016994,
+      "global_inf_R_k": 0.809016995,
+      "global_inf_p": 0.618,
+      "effective_freq_bound": 0.381966011,
+      "tight_at_alpha_k": true
+    },
+    {
+      "k": 3,
+      "alpha_k": 0.682327804,
+      "freq_at_alpha_k": 0.317672196,
+      "R_k_at_alpha_k": 0.715966345,
+      "global_inf_R_k": 0.715966354,
+      "global_inf_p": 0.6825,
+      "effective_freq_bound": 0.317672201,
+      "tight_at_alpha_k": true
+    },
+    {
+      "k": 4,
+      "alpha_k": 0.724491959,
+      "freq_at_alpha_k": 0.275508041,
+      "R_k_at_alpha_k": 0.657414532,
+      "global_inf_R_k": 0.657414532,
+      "global_inf_p": 0.7245,
+      "effective_freq_bound": 0.275508041,
+      "tight_at_alpha_k": true
+    },
+    {
+      "k": 5,
+      "alpha_k": 0.754877666,
+      "freq_at_alpha_k": 0.245122334,
+      "R_k_at_alpha_k": 0.615919125,
+      "global_inf_R_k": 0.615919133,
+      "global_inf_p": 0.755,
+      "effective_freq_bound": 0.245122336,
+      "tight_at_alpha_k": true
+    },
+    {
+      "k": 6,
+      "alpha_k": 0.778089599,
+      "freq_at_alpha_k": 0.221910401,
+      "R_k_at_alpha_k": 0.584387208,
+      "global_inf_R_k": 0.584387213,
+      "global_inf_p": 0.778,
+      "effective_freq_bound": 0.221910403,
+      "tight_at_alpha_k": true
+    },
+    {
+      "k": 7,
+      "alpha_k": 0.796544354,
+      "freq_at_alpha_k": 0.203455646,
+      "R_k_at_alpha_k": 0.559296598,
+      "global_inf_R_k": 0.5592966,
+      "global_inf_p": 0.7965,
+      "effective_freq_bound": 0.203455646,
+      "tight_at_alpha_k": true
+    },
+    {
+      "k": 8,
+      "alpha_k": 0.81165232,
+      "freq_at_alpha_k": 0.18834768,
+      "R_k_at_alpha_k": 0.538666258,
+      "global_inf_R_k": 0.538666281,
+      "global_inf_p": 0.8115,
+      "effective_freq_bound": 0.188347685,
+      "tight_at_alpha_k": true
+    },
+    {
+      "k": 9,
+      "alpha_k": 0.824300563,
+      "freq_at_alpha_k": 0.175699437,
+      "R_k_at_alpha_k": 0.521281987,
+      "global_inf_R_k": 0.521282031,
+      "global_inf_p": 0.8245,
+      "effective_freq_bound": 0.175699445,
+      "tight_at_alpha_k": true
+    },
+    {
+      "k": 10,
+      "alpha_k": 0.835079043,
+      "freq_at_alpha_k": 0.164920957,
+      "R_k_at_alpha_k": 0.506351077,
+      "global_inf_R_k": 0.506351084,
+      "global_inf_p": 0.835,
+      "effective_freq_bound": 0.164920959,
+      "tight_at_alpha_k": true
+    }
+  ],
+  "sawin_two_point": {
+    "hessian_at_phi_inv": {
+      "H_xx": 0.721348,
+      "H_yy": 0.721348,
+      "H_xy": -0.516781,
+      "eig_diagonal_1_1": 0.204567,
+      "eig_antidiag_1_m1": 1.238128,
+      "strictly_positive_definite": true
+    },
+    "alpha_threshold_scan": [
+      {
+        "alpha": 0.61,
+        "freq_q": 0.39,
+        "min_ratio": 0.80901701,
+        "2_alpha_min_ratio": 0.98700075,
+        "contradiction": false,
+        "minimizer": [
+          0.6178,
+          0.6178
+        ]
+      },
+      {
+        "alpha": 0.611,
+        "freq_q": 0.389,
+        "min_ratio": 0.80901709,
+        "2_alpha_min_ratio": 0.98861888,
+        "contradiction": false,
+        "minimizer": [
+          0.6188,
+          0.6188
+        ]
+      },
+      {
+        "alpha": 0.612,
+        "freq_q": 0.388,
+        "min_ratio": 0.809017,
+        "2_alpha_min_ratio": 0.99023681,
+        "contradiction": false,
+        "minimizer": [
+          0.6178,
+          0.6178
+        ]
+      },
+      {
+        "alpha": 0.613,
+        "freq_q": 0.387,
+        "min_ratio": 0.80901709,
+        "2_alpha_min_ratio": 0.99185496,
+        "contradiction": false,
+        "minimizer": [
+          0.6188,
+          0.6188
+        ]
+      },
+      {
+        "alpha": 0.614,
+        "freq_q": 0.386,
+        "min_ratio": 0.809017,
+        "2_alpha_min_ratio": 0.99347288,
+        "contradiction": false,
+        "minimizer": [
+          0.6179,
+          0.6179
+        ]
+      },
+      {
+        "alpha": 0.615,
+        "freq_q": 0.385,
+        "min_ratio": 0.80901711,
+        "2_alpha_min_ratio": 0.99509104,
+        "contradiction": false,
+        "minimizer": [
+          0.6188,
+          0.6188
+        ]
+      },
+      {
+        "alpha": 0.616,
+        "freq_q": 0.384,
+        "min_ratio": 0.809017,
+        "2_alpha_min_ratio": 0.99670894,
+        "contradiction": false,
+        "minimizer": [
+          0.6179,
+          0.6179
+        ]
+      },
+      {
+        "alpha": 0.617,
+        "freq_q": 0.383,
+        "min_ratio": 0.80901713,
+        "2_alpha_min_ratio": 0.99832713,
+        "contradiction": false,
+        "minimizer": [
+          0.6189,
+          0.6189
+        ]
+      },
+      {
+        "alpha": 0.618,
+        "freq_q": 0.382,
+        "min_ratio": 0.80901699,
+        "2_alpha_min_ratio": 0.99994501,
+        "contradiction": false,
+        "minimizer": [
+          0.618,
+          0.618
+        ]
+      },
+      {
+        "alpha": 0.619,
+        "freq_q": 0.381,
+        "min_ratio": 0.80901716,
+        "2_alpha_min_ratio": 1.00156324,
+        "contradiction": true,
+        "minimizer": [
+          0.619,
+          0.619
+        ]
+      },
+      {
+        "alpha": 0.62,
+        "freq_q": 0.38,
+        "min_ratio": 0.80901766,
+        "2_alpha_min_ratio": 1.0031819,
+        "contradiction": true,
+        "minimizer": [
+          0.62,
+          0.62
+        ]
+      }
+    ],
+    "bernoulli_product_ratios": [
+      {
+        "q": 0.382,
+        "H_A": 0.95944232,
+        "H_AUB": 0.95938956,
+        "ratio_H_AUB_over_H_A": 0.99994501,
+        "slack_per_coord": -5.276e-05
+      },
+      {
+        "q": 0.39,
+        "H_A": 0.96479955,
+        "H_AUB": 0.95227089,
+        "ratio_H_AUB_over_H_A": 0.98701424,
+        "slack_per_coord": -0.01252866
+      },
+      {
+        "q": 0.4,
+        "H_A": 0.97095059,
+        "H_AUB": 0.94268319,
+        "ratio_H_AUB_over_H_A": 0.97088688,
+        "slack_per_coord": -0.02826741
+      },
+      {
+        "q": 0.42,
+        "H_A": 0.9814539,
+        "H_AUB": 0.92133202,
+        "ratio_H_AUB_over_H_A": 0.93874203,
+        "slack_per_coord": -0.06012188
+      },
+      {
+        "q": 0.45,
+        "H_A": 0.99277445,
+        "H_AUB": 0.88432545,
+        "ratio_H_AUB_over_H_A": 0.89076169,
+        "slack_per_coord": -0.10844901
+      },
+      {
+        "q": 0.48,
+        "H_A": 0.99884554,
+        "H_AUB": 0.84203803,
+        "ratio_H_AUB_over_H_A": 0.84301125,
+        "slack_per_coord": -0.15680751
+      },
+      {
+        "q": 0.499,
+        "H_A": 0.99999711,
+        "H_AUB": 0.81286082,
+        "ratio_H_AUB_over_H_A": 0.81286317,
+        "slack_per_coord": -0.18713629
+      }
+    ],
+    "key_insight": "At p = phi^-1 (q = 0.381966), the Hessian of Boppana's slack is strictly positive definite, explaining why Sawin/Yu/Cambie can squeeze out a tiny gain (~+0.00038 to ~0.3823455) by exploiting the impossibility of perfect Bernoulli(q)^n concentration in a union-closed family. However, for q = 0.40, H(Bern(1-(1-q)^2)) = 0.94268 < H(Bern(q)) = 0.97095, so pure 2-copy entropy H(A U B) <= H(A) hits a hard information-theoretic wall."
+  },
+  "approx_uc_obstruction": {
+    "construction": "F_{n,k0,k1} = C([n], k0) U {A subset [n] : |A| >= k1}",
+    "theoretical_limit": "(3 - sqrt(5))/2 ~= 0.381966011 (exact point where H(p) = H(1-(1-p)^2))",
+    "exact_finite_examples": [
+      {
+        "p": 0.4,
+        "t": 0.605,
+        "n": 60,
+        "k0": 24,
+        "k1": 37,
+        "max_freq": 0.540348,
+        "approx_uc_prob": 0.9750218054,
+        "p_fail": "2.498e-02",
+        "frac_in_k0": 0.403485
+      },
+      {
+        "p": 0.4,
+        "t": 0.605,
+        "n": 100,
+        "k0": 40,
+        "k1": 61,
+        "max_freq": 0.538124,
+        "approx_uc_prob": 0.9894529334,
+        "p_fail": "1.055e-02",
+        "frac_in_k0": 0.381236
+      },
+      {
+        "p": 0.4,
+        "t": 0.605,
+        "n": 200,
+        "k0": 80,
+        "k1": 121,
+        "max_freq": 0.536062,
+        "approx_uc_prob": 0.9982226831,
+        "p_fail": "1.777e-03",
+        "frac_in_k0": 0.360625
+      },
+      {
+        "p": 0.4,
+        "t": 0.605,
+        "n": 400,
+        "k0": 160,
+        "k1": 242,
+        "max_freq": 0.51447,
+        "approx_uc_prob": 0.9997375125,
+        "p_fail": "2.625e-04",
+        "frac_in_k0": 0.452901
+      },
+      {
+        "p": 0.4,
+        "t": 0.605,
+        "n": 800,
+        "k0": 320,
+        "k1": 484,
+        "max_freq": 0.472281,
+        "approx_uc_prob": 0.9999941281,
+        "p_fail": "5.872e-06",
+        "frac_in_k0": 0.651186
+      },
+      {
+        "p": 0.42,
+        "t": 0.6,
+        "n": 60,
+        "k0": 25,
+        "k1": 36,
+        "max_freq": 0.545937,
+        "approx_uc_prob": 0.997988276,
+        "p_fail": "2.012e-03",
+        "frac_in_k0": 0.367496
+      },
+      {
+        "p": 0.42,
+        "t": 0.6,
+        "n": 100,
+        "k0": 42,
+        "k1": 60,
+        "max_freq": 0.528969,
+        "approx_uc_prob": 0.999541019,
+        "p_fail": "4.590e-04",
+        "frac_in_k0": 0.439376
+      },
+      {
+        "p": 0.42,
+        "t": 0.6,
+        "n": 200,
+        "k0": 84,
+        "k1": 120,
+        "max_freq": 0.494227,
+        "approx_uc_prob": 0.9999780333,
+        "p_fail": "2.197e-05",
+        "frac_in_k0": 0.605571
+      },
+      {
+        "p": 0.42,
+        "t": 0.6,
+        "n": 400,
+        "k0": 168,
+        "k1": 240,
+        "max_freq": 0.445069,
+        "approx_uc_prob": 0.9999999646,
+        "p_fail": "3.538e-08",
+        "frac_in_k0": 0.864096
+      },
+      {
+        "p": 0.42,
+        "t": 0.6,
+        "n": 800,
+        "k0": 336,
+        "k1": 480,
+        "max_freq": 0.421577,
+        "approx_uc_prob": 1.0,
+        "p_fail": "3.826e-14",
+        "frac_in_k0": 0.991349
+      },
+      {
+        "p": 0.45,
+        "t": 0.62,
+        "n": 60,
+        "k0": 27,
+        "k1": 38,
+        "max_freq": 0.500695,
+        "approx_uc_prob": 0.9936925674,
+        "p_fail": "6.307e-03",
+        "frac_in_k0": 0.746312
+      },
+      {
+        "p": 0.45,
+        "t": 0.62,
+        "n": 100,
+        "k0": 45,
+        "k1": 62,
+        "max_freq": 0.482411,
+        "approx_uc_prob": 0.9997339753,
+        "p_fail": "2.660e-04",
+        "frac_in_k0": 0.822105
+      },
+      {
+        "p": 0.45,
+        "t": 0.62,
+        "n": 200,
+        "k0": 90,
+        "k1": 124,
+        "max_freq": 0.45352,
+        "approx_uc_prob": 0.9999980028,
+        "p_fail": "1.997e-06",
+        "frac_in_k0": 0.980089
+      },
+      {
+        "p": 0.45,
+        "t": 0.62,
+        "n": 400,
+        "k0": 180,
+        "k1": 248,
+        "max_freq": 0.450029,
+        "approx_uc_prob": 0.9999999999,
+        "p_fail": "7.379e-11",
+        "frac_in_k0": 0.999831
+      },
+      {
+        "p": 0.45,
+        "t": 0.62,
+        "n": 800,
+        "k0": 360,
+        "k1": 496,
+        "max_freq": 0.45,
+        "approx_uc_prob": 1.0,
+        "p_fail": "1.239e-19",
+        "frac_in_k0": 1.0
+      }
+    ]
+  },
+  "elapsed_sec": 0.18
+}

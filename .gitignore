@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+k4free_n7_gen
+results/*.txt
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+*.tar.gz
