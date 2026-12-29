@@ -3,6 +3,7 @@
 [![Verify AC-FC Proofs and Scripts](https://github.com/ginkos-01/frankl-ac-fc/actions/workflows/verify.yml/badge.svg)](https://github.com/ginkos-01/frankl-ac-fc/actions/workflows/verify.yml)
 [![Lean 4.37.1](https://img.shields.io/badge/Lean-4.37.1%20%7C%20zero%20Mathlib%20%7C%20zero%20sorry-blue)](lean/ACFC.lean)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25747546.svg)](https://doi.org/10.5281/zenodo.25747546)
 
 **Author:** Chun Kwok (郭鎮 / [`ginkos-01`](https://github.com/ginkos-01)), Independent Researcher, Hong Kong  
 **Timeline:** Research initiated in early 2024; formalized and completed in December 2026.
@@ -88,7 +89,7 @@ lean lean/ACFC.lean
 
 ## Citation
 
-Machine-readable metadata is provided in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json).
+Machine-readable metadata is provided in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json). Archived on Zenodo at [`https://doi.org/10.5281/zenodo.25747546`](https://doi.org/10.5281/zenodo.25747546).
 
 ```bibtex
 @misc{kwok2026acfc,
@@ -96,6 +97,7 @@ Machine-readable metadata is provided in [`CITATION.cff`](CITATION.cff) and [`.z
   title        = {Action-Closed {F}rankl-Complete Families: Pair-Digraph Circulations, Telescoping Potentials, Sharp Separation, and Complete Small Classifications},
   year         = {2026},
   month        = dec,
+  doi          = {10.5281/zenodo.25747546},
   note         = {Research initiated in early 2024; formalized and completed in December 2026. Dependency-free Lean~4.37.1 formalization (19 main theorems).},
   howpublished = {\url{https://github.com/ginkos-01/frankl-ac-fc}}
 }
