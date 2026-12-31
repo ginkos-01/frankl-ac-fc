@@ -323,6 +323,11 @@ def main():
         specs.append((f"P_{2*m+1}^(3)", *make_pinched_odd(m)))
     specs.append(("H_{7,3}", *make_H_kd(7, 3)))
     specs.append(("H_{9,3}", *make_H_kd(9, 3)))
+    # Audit regression: H_{k,d} contains K_4^(3) exactly when k = 2d (e.g. {0,1,d,d+1}),
+    # although it is still AC-FC by Theorem 1.
+    specs.append(("H_{8,3}", *make_H_kd(8, 3)))
+    specs.append(("H_{8,4}", *make_H_kd(8, 4)))
+    specs.append(("H_{10,5}", *make_H_kd(10, 5)))
 
     for name, k, pairs, arcs, alphas in specs:
         t0 = time.time()
@@ -333,6 +338,13 @@ def main():
             # Verify K4-free directly for C_6^(3): every edge has a full pair P_i and 1 vertex from P_{i+1},
             # so any 4-subset containing 4 edges cannot exist; verify quickly via pairs of edges.
             k4f = is_k4_free_3graph(k, edges)
+        if name.startswith("C_"):
+            assert k4f == (k >= 6), f"K4-freeness mismatch on {name}"
+        elif name.startswith("P_"):
+            assert k4f, f"K4-freeness mismatch on {name}"
+        elif name.startswith("H_"):
+            kk, dd = (int(t) for t in name[3:-1].split(","))
+            assert k4f == (kk != 2 * dd), f"K4-freeness mismatch on {name}"
         mv, _ = pf.picard_min_closure(k, edges, w)
         assert mv == 0, f"Theorem violation on {name}: min_cut = {mv}!"
         mv_u, _ = pf.picard_min_closure(k, edges, [Fraction(1, k)] * k)

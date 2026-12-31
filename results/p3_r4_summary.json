@@ -127,7 +127,7 @@
         "1": 20,
         "2": 5
       },
-      "elapsed_sec": 0.057
+      "elapsed_sec": 0.051
     },
     {
       "name": "C_6^(3)",
@@ -170,7 +170,7 @@
         "1": 24,
         "2": 6
       },
-      "elapsed_sec": 0.462
+      "elapsed_sec": 0.38
     },
     {
       "name": "P_7^(3)",
@@ -203,7 +203,7 @@
         "1": 8,
         "2": 8
       },
-      "elapsed_sec": 0.011
+      "elapsed_sec": 0.009
     },
     {
       "name": "P_9^(3)",
@@ -240,7 +240,7 @@
         "1": 16,
         "2": 7
       },
-      "elapsed_sec": 0.027
+      "elapsed_sec": 0.023
     },
     {
       "name": "P_11^(3)",
@@ -281,7 +281,7 @@
         "1": 20,
         "2": 8
       },
-      "elapsed_sec": 0.21
+      "elapsed_sec": 0.19
     },
     {
       "name": "H_{7,3}",
@@ -350,7 +350,115 @@
         "1": 18,
         "2": 18
       },
-      "elapsed_sec": 0.027
+      "elapsed_sec": 0.023
+    },
+    {
+      "name": "H_{8,3}",
+      "k": 8,
+      "m": 16,
+      "k4_free": true,
+      "weights": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "theorem_min_cut": "0",
+      "uniform_min_cut": "0",
+      "uniform_fc": true,
+      "degrees": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "pair_cov_hist": {
+        "1": 8,
+        "2": 20
+      },
+      "elapsed_sec": 0.009
+    },
+    {
+      "name": "H_{8,4}",
+      "k": 8,
+      "m": 16,
+      "k4_free": false,
+      "weights": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "theorem_min_cut": "0",
+      "uniform_min_cut": "0",
+      "uniform_fc": true,
+      "degrees": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "pair_cov_hist": {
+        "0": 8,
+        "2": 16,
+        "4": 4
+      },
+      "elapsed_sec": 0.01
+    },
+    {
+      "name": "H_{10,5}",
+      "k": 10,
+      "m": 20,
+      "k4_free": false,
+      "weights": [
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10"
+      ],
+      "theorem_min_cut": "0",
+      "uniform_min_cut": "0",
+      "uniform_fc": true,
+      "degrees": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "pair_cov_hist": {
+        "0": 20,
+        "2": 20,
+        "4": 5
+      },
+      "elapsed_sec": 0.101
     }
   ],
   "P7_minimality": {
@@ -377,7 +485,7 @@
         "t_star_float": -0.07744211535826825,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.0402
+        "elapsed_sec": 0.0411
       },
       {
         "dropped_edge": "{0,1,4}",
@@ -386,7 +494,7 @@
         "t_star_float": -0.07744211535826825,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.042
+        "elapsed_sec": 0.0371
       },
       {
         "dropped_edge": "{0,3,4}",
@@ -395,7 +503,7 @@
         "t_star_float": -0.06038418468429667,
         "cuts_used": 13,
         "farkas_terms": 6,
-        "elapsed_sec": 0.0599
+        "elapsed_sec": 0.0524
       },
       {
         "dropped_edge": "{2,3,4}",
@@ -404,7 +512,7 @@
         "t_star_float": -0.017857142857142856,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.0386
+        "elapsed_sec": 0.0373
       },
       {
         "dropped_edge": "{0,2,5}",
@@ -413,7 +521,7 @@
         "t_star_float": -0.07744211535826825,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.037
+        "elapsed_sec": 0.0359
       },
       {
         "dropped_edge": "{0,2,6}",
@@ -422,7 +530,7 @@
         "t_star_float": -0.07744211535826825,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.0386
+        "elapsed_sec": 0.0374
       },
       {
         "dropped_edge": "{0,5,6}",
@@ -431,7 +539,7 @@
         "t_star_float": -0.06038418468429667,
         "cuts_used": 13,
         "farkas_terms": 6,
-        "elapsed_sec": 0.0562
+        "elapsed_sec": 0.0498
       },
       {
         "dropped_edge": "{1,5,6}",
@@ -440,7 +548,7 @@
         "t_star_float": -0.017857142857142856,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.0394
+        "elapsed_sec": 0.0344
       }
     ]
   },
@@ -461,7 +569,7 @@
         "t_star_float": -0.125,
         "farkas_terms": 2,
         "cuts_used": 2,
-        "elapsed_sec": 0.0006,
+        "elapsed_sec": 0.0005,
         "terms": [
           {
             "lambda": "3/4",
@@ -539,7 +647,7 @@
         "t_star_float": -0.0696969696969697,
         "farkas_terms": 4,
         "cuts_used": 8,
-        "elapsed_sec": 0.0117,
+        "elapsed_sec": 0.0119,
         "terms": [
           {
             "lambda": "127/330",
@@ -721,7 +829,7 @@
         "t_star_float": -0.020631060674292233,
         "farkas_terms": 7,
         "cuts_used": 13,
-        "elapsed_sec": 0.0787,
+        "elapsed_sec": 0.0691,
         "terms": [
           {
             "lambda": "29902/55515",
@@ -1939,5 +2047,5 @@
     },
     "cache_size": 416
   },
-  "elapsed_sec": 43.11
+  "elapsed_sec": 37.18
 }

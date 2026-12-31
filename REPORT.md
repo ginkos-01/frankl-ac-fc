@@ -13,7 +13,7 @@
 
 ## 2. 五個零電腦主定理總覽（[`NOTES_Cm3_and_Obstruction.md`](NOTES_Cm3_and_Obstruction.md)）
 
-1. **定理 1（Balanced Pair-Digraph AC-FC Theorem，`pair_digraph_r4.py`）**：弧兩端不相交且具非零平衡循環流的配對有向圖 $D = (\mathcal{P}, A)$ 生成之 $\mathcal{B}(D) = \{P \cup \{x\} : (P \to Q) \in A,\, x \in Q\}$ 必為 AC-FC，顯式權重 $w_v = \frac{\sum_{P \ni v} d(P)}{2 \sum_P d(P)}$。涵蓋三個無窮 $K_4^{(3)}$-free 族：$\mathcal{C}_m^{(3)}$（`m≥2`）、$\mathcal{P}_{2m+1}^{(3)}$（`m≥3`，非均權）、$\mathcal{H}_{k,d}$（`k≥7`）。
+1. **定理 1（Balanced Pair-Digraph AC-FC Theorem，`pair_digraph_r4.py`）**：弧兩端不相交且具非零平衡循環流的配對有向圖 $D = (\mathcal{P}, A)$ 生成之 $\mathcal{B}(D) = \{P \cup \{x\} : (P \to Q) \in A,\, x \in Q\}$ 必為 AC-FC，顯式權重 $w_v = \frac{\sum_{P \ni v} d(P)}{2 \sum_P d(P)}$。涵蓋三個無窮族：$\mathcal{C}_m^{(3)}$（`m≥2`；`m≥3` 時 $K_4^{(3)}$-free，$\mathcal{C}_2^{(3)} = K_4^{(3)}$）、$\mathcal{P}_{2m+1}^{(3)}$（`m≥3`，非均權，$K_4^{(3)}$-free）、$\mathcal{H}_{k,d}$（`k≥7`、`3≤d≤k−3`；僅當 `k≠2d` 時 $K_4^{(3)}$-free）。
 2. **定理 2（廣義共同頂點分離定理，`design_fc_r2.py`, `k4free_n6_r3.py`）**：對一切 $k \ge 4$、所有邊含頂點 `0` 且大小 $\ge 3$ 的超圖，必有 $t^*_{\text{AC}} \le -\frac{1}{2(k-2)} < 0$（`star_{k,3}` 於 `k=4..10` 精確取等）。這從理論上精確解釋為何標準 Poonen-FC 判定無法以最大流替代 ILP。
 3. **定理 3（$\mathcal{C}_m^{(3)}$ AC-FC 權重唯一性與普遍邊極小性，`theorems_r5.py`）**：顯式 $(2m+2)$-割獨立集 Farkas 證書給出 $t^*_{\text{AC}}(\mathcal{C}_m^{(3)} \setminus \{e\}) \le -\frac{1}{m(m+3)}$（已驗證 `m=2..20`）。
 4. **定理 4（$\mathcal{P}_{2m+1}^{(3)}$ AC-FC 權重唯一性、嚴格非均權與普遍邊極小性，`theorems_r5.py`）**：1 行非均權證書 $w_{\text{unif}}(T_{\text{nu}}) = \frac{m+1}{2m+1} > \frac{1}{2}$、閉環權重鏈與 $2m+2$ 條邊顯式 $w(T^*(e)) = \frac{1}{2} + \frac{1}{2(m+1)}$ 獨立集證書（已驗證 `m=3..15`）。

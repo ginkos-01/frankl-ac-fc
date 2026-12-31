@@ -27,7 +27,7 @@ IMPORTANT TERMINOLOGY CLARIFICATION (Standard Poonen-FC vs. Action-Closed FC):
     sum_{A in A} (sum_{i in A} w_i - 1/2) >= 0 for ALL B-closed families A subset 2^{[k]}
     (only A in A, B in B => A U B in A).
   - Implication:  AC-FC  ==>  Standard Poonen-FC  ==>  Frankl's conjecture for all G >= B.
-  - Strictly stronger: k4_three_3sets (Poonen 1992), star_{k,3} (Vaughan 2004), and Fano
+  - Strictly stronger: k4_three_3sets (Poonen 1992), star_{k,3} (contains three 3-subsets of a 4-set; Poonen 1992), and Fano
     (Maric et al. 2012) are standard Poonen-FC, yet FAIL AC-FC (e.g. Theorem 2 proves
     t*_{AC}(star_{k,3}) = -1/(2(k-2))).
   - All positive certificates (`is_fc == True`, `min_cut == 0`) strictly certify BOTH

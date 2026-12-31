@@ -7,8 +7,8 @@ authors:
     given-names: Chun
     alias: ginkos-01
     affiliation: "Independent Researcher, Hong Kong"
-version: "1.0.1"
-date-released: "2026-12-29"
+version: "1.0.2"
+date-released: "2026-12-31"
 doi: "10.5281/zenodo.25747546"
 license: MIT
 repository-code: "https://github.com/ginkos-01/frankl-ac-fc"

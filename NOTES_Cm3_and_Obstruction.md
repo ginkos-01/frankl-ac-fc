@@ -5,7 +5,7 @@
 > - **Action-Closed FC（`AC-FC`，或 Picard 線性閉包強 FC 族）**：**移除**內部聯集封閉約束 $\mathcal{A} \uplus \mathcal{A} = \mathcal{A}$，要求對**一切**滿足 $S \in \mathcal{A}, B \in \mathcal{B} \implies S \cup B \in \mathcal{A}$ 的族 $\mathcal{A} \subseteq 2^{[k]}$，皆有 $\sum_{S \in \mathcal{A}} (w(S) - \frac{1}{2}) \ge 0$。
 > - **邏輯蘊含關係**：
 >   $$\text{AC-FC} \;\Longrightarrow\; \text{標準 Poonen-FC} \;\Longrightarrow\; \text{對一切含 }\mathcal{B}\text{ 之聯集封閉族 }\mathcal{G}\text{ 皆滿足 Frankl 猜想}.$$
->   反之**不成立**（`k4_three_3sets` [Poonen 1992]、`star_{k,3}` [Vaughan 2004]、`Fano` [Marić et al. 2012] 皆為標準 Poonen-FC，卻嚴格**不是** AC-FC）。因此：**本專案一切正面證書（定理 1、定理 5、`min_cut = 0`）皆嚴格證明比標準 Poonen-FC 更強的 AC-FC 性質；一切負面／極小性／分類結論（定理 2、3、4、5(c) 與 `[5]–[7]` 普查）均針對 AC-FC 框架成立。**
+>   反之**不成立**（`k4_three_3sets` [Poonen 1992]、`star_{k,3}` [含 4-集之三個 3-子集，Poonen 1992]、`Fano` [Marić et al. 2012] 皆為標準 Poonen-FC，卻嚴格**不是** AC-FC）。因此：**本專案一切正面證書（定理 1、定理 5、`min_cut = 0`）皆嚴格證明比標準 Poonen-FC 更強的 AC-FC 性質；一切負面／極小性／分類結論（定理 2、3、4、5(c) 與 `[5]–[7]` 普查）均針對 AC-FC 框架成立。**
 
 ---
 
@@ -22,10 +22,10 @@
 **證明（5 行）**：設 $\mathcal{A} \subseteq 2^X$ 為任意 $\mathcal{B}(D)$-封閉族。固定弧 $(P \to Q)$（$Q = \{x_1, x_2\}$），令 $c_{P \to Q}(S) := \mathbf{1}_{P \subseteq S} - \mathbf{1}_{Q \cap S = \emptyset} \in \{-1, 0, +1\}$。按餘集 $R \subseteq X \setminus (P \cup Q)$ 劃分纖維 $\mathcal{A}_R$：負貢獻 $c_{P \to Q}(S) = -1$ 僅出現於 $S = R \cup U$（$U \subsetneq P$，至多 **3** 個）；若至少存在一個，則 $P \cup \{x_1\}, P \cup \{x_2\} \in \mathcal{B}(D)$ 迫使 $R \cup P \cup \{x_1\},\, R \cup P \cup \{x_2\},\, R \cup P \cup Q$ 三個相異 $+1$ 集全數落入 $\mathcal{A}_R$。故 $\sum_{S \in \mathcal{A}} c_{P \to Q}(S) \ge 0$。乘上 $\alpha(P \to Q)$ 求和並利用 $|P|=2$ 時 $\mathbf{1}_{P \subseteq S} - \mathbf{1}_{P \cap S = \emptyset} = |S \cap P| - 1$，得
 $$0 \le \sum_{S \in \mathcal{A}} \sum_{P \in \mathcal{P}} d(P)\bigl(|S \cap P| - 1\bigr) = \Bigl(2 \sum_{P \in \mathcal{P}} d(P)\Bigr) \sum_{S \in \mathcal{A}} \Bigl(\sum_{v \in S} w_v - \frac{1}{2}\Bigr). \qquad \blacksquare$$
 
-**三個無窮 $K_4^{(3)}$-free 推論族**：
-- $\mathcal{C}_m^{(3)}$（所有 $m \ge 2$）：$k = 2m, |\mathcal{B}| = 2m$，3-正則，均權 $w_v = \frac{1}{2m}$。
-- $\mathcal{P}_{2m+1}^{(3)}$（所有 $m \ge 3$，奇數 $k = 2m+1$）：$P_0=\{0,1\}, P_1=\{3,4\}, P_2=\{0,2\}, P_j=\{2j-1,2j\}$（$3\le j\le m$），$|\mathcal{B}| = 2m+2 = k+1$，非均權 $w_0 = \frac{1}{m+1},\, w_{i \ge 1} = \frac{1}{2(m+1)}$。
-- $\mathcal{H}_{k, d}$（所有 $k \ge 7,\, 3 \le d \le k-3$）：$X=\mathbb{Z}/k\mathbb{Z},\, P_i=\{i,i+1\},\, P_i \to P_{i+d}$，$|\mathcal{B}|=2k$，6-正則均權。
+**三個無窮 AC-FC 推論族**（$K_4^{(3)}$-free 條件見各項）：
+- $\mathcal{C}_m^{(3)}$（所有 $m \ge 2$）：$k = 2m, |\mathcal{B}| = 2m$，3-正則，均權 $w_v = \frac{1}{2m}$；$m \ge 3$ 時 $K_4^{(3)}$-free（$\mathcal{C}_2^{(3)} = K_4^{(3)}$）。
+- $\mathcal{P}_{2m+1}^{(3)}$（所有 $m \ge 3$，奇數 $k = 2m+1$）：$P_0=\{0,1\}, P_1=\{3,4\}, P_2=\{0,2\}, P_j=\{2j-1,2j\}$（$3\le j\le m$），$|\mathcal{B}| = 2m+2 = k+1$，非均權 $w_0 = \frac{1}{m+1},\, w_{i \ge 1} = \frac{1}{2(m+1)}$，$K_4^{(3)}$-free。
+- $\mathcal{H}_{k, d}$（所有 $k \ge 7,\, 3 \le d \le k-3$）：$X=\mathbb{Z}/k\mathbb{Z},\, P_i=\{i,i+1\},\, P_i \to P_{i+d}$，$|\mathcal{B}|=2k$，6-正則均權；**當且僅當 $k \ne 2d$ 時** $K_4^{(3)}$-free（$k = 2d$ 時 $\{0,1,d,d+1\}$ 構成 $K_4^{(3)}$）。
 
 ---
 
@@ -37,7 +37,7 @@ $$0 \le \sum_{S \in \mathcal{A}} \sum_{P \in \mathcal{P}} d(P)\bigl(|S \cap P| -
 > 對任意 $w \in \Delta_{k-1}$ 有 $v_w(\mathcal{A}_1) = -(k-3)w_0 + \frac{k-4}{2}$、$v_w(\mathcal{A}_2) = (k-1)w_0 - \frac{k-2}{2}$。取 $\lambda_1 = \frac{k-1}{2(k-2)},\, \lambda_2 = \frac{k-3}{2(k-2)}$ 得
 > $$\min\bigl(v_w(\mathcal{A}_1), v_w(\mathcal{A}_2)\bigr) \le -\frac{1}{2(k-2)} < 0. \qquad \blacksquare$$
 
-- **定量分離意義**：Vaughan (2004) 已證明 $\mathrm{star}_{k, 3}$ 是**標準 Poonen-FC**；定理 2 證明它在 **AC-FC（Picard 最大流鬆弛）** 下精確失敗於 $t^*_{\text{AC}}(\mathrm{star}_{k,3}) = -\frac{1}{2(k-2)}$（`k = 4..10` 精確取等號），理論上解釋了 Pulaj (2017/2019) 判定標準 Poonen-FC 時必須保留內部聯集封閉不等式 $x_A + x_B - 1 \le x_{A \cup B}$ 而無法以多項式時間最大流替代 NP-hard 整數規劃。
+- **定量分離意義**：$\mathrm{star}_{k, 3}$ 含 $\{0,1,2,3\}$ 的三個 3-子集（Poonen 1992 之 FC 族），故為**標準 Poonen-FC**；定理 2 證明它在 **AC-FC（Picard 最大流鬆弛）** 下精確失敗於 $t^*_{\text{AC}}(\mathrm{star}_{k,3}) = -\frac{1}{2(k-2)}$（`k = 4..10` 精確取等號），說明判定標準 Poonen-FC 時（如 Pulaj 2020/2023 的整數規劃方法）不能丟棄內部聯集封閉約束 $x_A + x_B - 1 \le x_{A \cup B}$、改用多項式時間最大流。
 
 ---
 
@@ -124,9 +124,9 @@ $$0 \le \sum_{S \in \mathcal{A}} \sum_{i=0}^{m-1} \bigl(|S \cap P_i| - 1\bigr) =
 
 | 研究軸線 | 國際文獻基準（SOTA） | 本專案定位與原創價值 |
 |---|---|---|
-| 熵方法全域下界 | Gilmer (2022) → Sawin (2022, `0.381966`) → Liu (2023, `0.3823455`) → Costa–Sadhu (`arXiv:2610.02295`, **`0.38288525`**) | `entropy_barrier.py` 為獨立驗證與近似封閉障礙診斷（未推進全域常數下界） |
+| 熵方法全域下界 | Gilmer (2022, `0.01`) → Alweiss–Huang–Sellke / Chase–Lovett / Sawin (2022, `0.381966`) → Liu (2023, `0.3823455`) → Costa–Sadhu (`arXiv:2610.02295`, **`0.38288525`**) | `entropy_barrier.py` 為獨立驗證與近似封閉障礙診斷（未推進全域常數下界） |
 | 小規模窮舉 | $n \le 12$、$|\mathcal{F}| \le 46$ 已證成立（Bošnjak–Marković、Roberts–Simpson 等） | `extremal_uc.cpp`（$n \le 4$）僅作基準驗證 |
-| 標準 Poonen-FC（3-集與高均勻度） | Poonen (1992)、Vaughan (2004)、Morris (2006)、Marić et al. (2012)、Pulaj (2017/2019 *Math. Comp.*, 2021 *Exp. Math.*: 證明 $\mathrm{FC}(3,n)=\lfloor n/2\rfloor+1$)；2026 預印本推進至 $\mathrm{FC}(4,n)=n^2/4+O(n)$、$\mathrm{FC}(5,n)=n^3/12+O(n^{3-1/20})$ | **未超越**標準 Poonen-FC 門檻演算法；但定理 2 精確量化了 Picard 最大流鬆弛與標準 Poonen-FC 之分離缺口 |
+| 標準 Poonen-FC（3-集與高均勻度） | Poonen (1992)、Vaughan (2004)、Morris (2006)、Marić et al. (2012)、Pulaj (2020 *Math. Comp.*, 2023 *Exp. Math.*: 證明 $\mathrm{FC}(3,n)=\lfloor n/2\rfloor+1$) | **未超越**標準 Poonen-FC 門檻演算法；但定理 2 精確量化了 Picard 最大流鬆弛與標準 Poonen-FC 之分離缺口 |
 | **Action-Closed FC（AC-FC）結構理論** | 文獻幾乎未單獨系統刻劃此線性／吸收閉包強子類 | **本專案核心原創貢獻**：零電腦定理 1–5（含 $r=3$ 平衡配對有向圖、$r=4$ 望遠鏡勢能線性族 $\mathcal{D}_m^{(4)}$、奇數非均權族 $\mathcal{P}_{2m+1}^{(3)}, \mathcal{P}_{2m+1}^{(4)}$、普遍邊極小性與權重唯一性）及 $n \le 7, m \le 8$ 完整分類 |
 
 ---

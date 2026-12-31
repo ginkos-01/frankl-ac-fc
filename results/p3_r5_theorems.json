@@ -219,7 +219,7 @@
         "uniform_min_cut": "-27/5",
         "unif_nu_indep_weight": "3/5",
         "weights": "w_x=1/4, w_v=1/12 (v != x)",
-        "elapsed_sec": 0.047,
+        "elapsed_sec": 0.057,
         "drop_cone_min_cut_w": "-7/12",
         "drop_base_min_cut_w": "-5/4"
       },
@@ -232,9 +232,9 @@
         "uniform_min_cut": "-999/26",
         "unif_nu_indep_weight": "8/13",
         "weights": "w_x=1/4, w_v=1/16 (v != x)",
-        "elapsed_sec": 1.389
+        "elapsed_sec": 0.99
       }
     ]
   },
-  "elapsed_sec": 2.0
+  "elapsed_sec": 1.64
 }
