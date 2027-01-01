@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """
 Independent verifier & concrete anatomy explorer for Frankl's Union-Closed Sets Conjecture (AC-FC):
-  1. Verifies the exact 2-cut Farkas refutation of k4_three_3sets (t* = -1/8) directly.
-  2. Verifies AG(3,2) (14 affine planes in F_2^3) is Poonen-FC with w = (1/8)^8 by
-     exhaustive check over all 2^8-node union-closed checks? (Re-runs Picard min-cut
-     AND checks that the union-closure of Fano plane PG(2,2) and AG(3,2) satisfy Frankl!)
-  3. Computes exact union-closures (size, element frequencies, avg(|A|)/n) of:
+  1. Verifies the exact 2-cut Farkas refutation of k4_three_3sets (Farkas upper bound t* <= -1/8; exact gap t* = -1/4).
+  2. Verifies df8 exact single-edge deletion minimax gaps (-1/2 for triangles, -1/4 for cone edges).
+  3. Verifies AG(3,2) (14 affine planes in F_2^3) is AC-FC with w = (1/8)^8 via Picard min-cut.
+  4. Computes exact union-closures (size, element frequencies, avg(|A|)/n) of:
        - Fano plane PG(2,2) (7 three-sets in [7])
        - Fano complement (7 four-sets in [7])
        - AG(3,2) (14 four-sets in [8])
        - Cyclic 3-sets in [7] (7 three-sets)
        - Cyclic 4-sets in [8] (8 four-sets)
        - Classic tight separating families (max_freq = 1/2) & avg(|A|) < n/2 families!
-  4. Saves results/p3_anatomy.json.
+  5. Saves results/p3_anatomy.json.
 """
 
 from __future__ import annotations
@@ -82,7 +81,50 @@ def verify_farkas_k4_three_3sets() -> dict:
         v = lam0 * c0 + lam1 * c1
         assert v == Fraction(-1, 8), f"Expected -1/8 at i={i}, got {v}"
         vals.append(str(v))
-    return {"verified": True, "A0_size": len(A0), "A1_size": len(A1), "lambda": ["3/4", "1/4"], "all_elem_vals": vals}
+    ex = pf.is_poonen_fc(4, B, exact_gap=True)
+    assert ex["is_fc"] is False and ex["t_star_exact"] is True and ex["t_star"] == "-1/4", (
+        f"Unexpected exact gap for k4_three_3sets: {ex}"
+    )
+    return {
+        "verified": True,
+        "A0_size": len(A0),
+        "A1_size": len(A1),
+        "lambda": ["3/4", "1/4"],
+        "all_elem_vals": vals,
+        "farkas_ub": "-1/8",
+        "exact_t_star": ex["t_star"],
+    }
+
+
+def verify_df8_exact_deletions() -> dict:
+    raw = [(0, 1, 3), (2, 4, 5), (0, 2, 6), (1, 2, 6), (0, 4, 6), (3, 4, 6), (1, 5, 6), (3, 5, 6)]
+    df8 = [(1 << a) | (1 << b) | (1 << c) for a, b, c in raw]
+    w_df8 = [Fraction(1, 8)] * 6 + [Fraction(1, 4)]
+    mv_w, _ = pf.picard_min_closure(7, df8, w_df8)
+    assert mv_w == 0, f"df8 failed at w_df8: {mv_w}"
+    mv_u, _ = pf.picard_min_closure(7, df8, [Fraction(1, 7)] * 7)
+    assert mv_u == Fraction(-9, 14), f"df8 unexpected uniform min-cut: {mv_u}"
+    dels = []
+    for idx, e in enumerate(df8):
+        sub = [df8[j] for j in range(len(df8)) if j != idx]
+        rs = pf.is_poonen_fc(7, sub, max_cuts=200, exact_gap=True)
+        assert rs["is_fc"] is False and rs["t_star_exact"] is True, f"df8 deletion {idx} failed: {rs}"
+        is_cone = bool((e >> 6) & 1)
+        expected = "-1/4" if is_cone else "-1/2"
+        assert rs["t_star"] == expected, f"df8 drop {raw[idx]}: got {rs['t_star']}, expected {expected}"
+        dels.append({
+            "dropped": "{" + ",".join(str(x) for x in raw[idx]) + "}",
+            "kind": "cone" if is_cone else "triangle",
+            "t_star": rs["t_star"],
+            "cuts_used": rs["cuts_used"],
+        })
+    return {
+        "min_cut_w": str(mv_w),
+        "uniform_min_cut": str(mv_u),
+        "triangle_t_star": "-1/2",
+        "cone_t_star": "-1/4",
+        "deletions": dels,
+    }
 
 
 def verify_fano_and_ag32_closures() -> list:
@@ -117,18 +159,21 @@ def verify_fano_and_ag32_closures() -> list:
 def main():
     print("=== Independent Verification of AC-FC Certificates & Anatomy ===")
     fk = verify_farkas_k4_three_3sets()
-    print(f"  k4_three_3sets Farkas certificate verified: {fk}")
+    print(f"  k4_three_3sets Farkas certificate verified (UB=-1/8, exact t*={fk['exact_t_star']}): {fk}")
+
+    df8_del = verify_df8_exact_deletions()
+    print(f"  df8 exact 8/8 deletions verified: triangles={df8_del['triangle_t_star']}, cone={df8_del['cone_t_star']}, unif_cut={df8_del['uniform_min_cut']}")
 
     # Re-verify AG(3,2) uniform weight (1/8)^8 independently
     ag32 = pf.make_ag32_4sets()
     mv, _ = pf.picard_min_closure(8, ag32, [Fraction(1, 8)] * 8)
     assert mv == 0
-    print(f"  AG(3,2) Picard min-cut at w=(1/8)^8: {mv} (EXACT POONEN-FC VERIFIED!)")
+    print(f"  AG(3,2) Picard min-cut at w=(1/8)^8: {mv} (EXACT AC-FC VERIFIED!)")
 
     print("\n  Exact Union-Closure Anatomy:")
     anat = verify_fano_and_ag32_closures()
 
-    out = {"farkas_k4_three_3sets": fk, "ag32_mincut": str(mv), "anatomy": anat}
+    out = {"farkas_k4_three_3sets": fk, "df8_exact_deletions": df8_del, "ag32_mincut": str(mv), "anatomy": anat}
     out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "p3_anatomy.json")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w") as f:

@@ -84,6 +84,10 @@ bash verify_all.sh
 
 # Or verify the Lean 4.37.1 formalization alone (~20s, zero dependencies)
 lean lean/ACFC.lean
+
+# Optional: reproduce the exhaustive [7], m <= 8 census (~2 min total)
+g++ -O3 -std=c++17 k4free_n7_gen.cpp -o k4free_n7_gen && ./k4free_n7_gen
+python3 screen_n7_exact.py && python3 screen_n7_m8_exact.py
 ```
 
 *(Automated on every push via [GitHub Actions](.github/workflows/verify.yml).)*

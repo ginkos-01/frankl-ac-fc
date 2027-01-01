@@ -7,7 +7,7 @@ Exact verification of Theorems 3 and 4 (C_m^(3), P_{2m+1}^(3), and G_m^(3)):
         t* <= -1/(m(m+3)) for ALL m >= 2; verified m in {2..20}).
     2. Theorem 4: Weight Uniqueness, Strict Non-Uniformity & Universal
        Edge-Minimality of P_{2m+1}^(3) (ALL m >= 3; verified m in {3..15}).
-    3. New Infinite K_4^(3)-free Strictly Non-Uniform Family:
+    3. Candidate Infinite K_4^(3)-free Strictly Non-Uniform Family G_m^(3) (verified m = 2, 3, 4):
        G_m^(3) = cone_x(m x C_3) U {T_0, ..., T_{m-1}} (k = 3m+1, |E| = 4m)
        verified at m = 2, 3, 4 (exact Picard min_cut = 0, unif_cut < 0,
        1-line independent set certificate, and 8/8 minimality on G_2^(3)).
@@ -320,7 +320,7 @@ def verify_theorem4_PinchedOdd(m_values: Sequence[int]) -> Dict:
 
 
 # ---------------------------------------------------------------------------
-# New Infinite Family G_m^(3) = cone_x(m x C_3) U {T_0, ..., T_{m-1}}
+# Candidate Infinite Family G_m^(3) = cone_x(m x C_3) U {T_0, ..., T_{m-1}} (verified m = 2, 3, 4)
 # ---------------------------------------------------------------------------
 
 def make_Gm3(m: int) -> Tuple[int, List[int], List[Fraction]]:
@@ -388,8 +388,8 @@ def verify_Gm3() -> Dict:
             dels = []
             for idx in range(len(edges)):
                 sub = [edges[j] for j in range(len(edges)) if j != idx]
-                rs = pf.is_poonen_fc(k, sub)
-                assert rs["is_fc"] is False
+                rs = pf.is_poonen_fc(k, sub, max_cuts=150, exact_gap=True)
+                assert rs["is_fc"] is False and rs["t_star_exact"] is True
                 dels.append({"dropped": pf.fmt_sets(k, [edges[idx]])[0], "t_star": rs["t_star"]})
             entry["all_deletions_nonfc"] = True
             entry["unique_del_t_stars"] = sorted({d["t_star"] for d in dels})
@@ -422,7 +422,7 @@ def main():
     t3 = verify_theorem3_Cm3([2, 3, 4, 5, 6, 7, 8, 10, 15, 20])
     print("\n=== 2. Theorem 4: P_{2m+1}^(3) Uniqueness, Non-Uniformity & Universal Edge-Minimality ===")
     t4 = verify_theorem4_PinchedOdd([3, 4, 5, 6, 7, 8, 10, 15])
-    print("\n=== 3. Infinite K_4^(3)-free Non-Uniform Family G_m^(3) ===")
+    print("\n=== 3. Candidate Infinite K_4^(3)-free Non-Uniform Family G_m^(3) (verified m = 2, 3, 4) ===")
     gm = verify_Gm3()
 
     out = {"theorem3": t3, "theorem4": t4, "Gm3": gm, "elapsed_sec": round(time.time() - t0, 2)}

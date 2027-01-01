@@ -32,7 +32,7 @@
         "num_edges": 25,
         "k5_free": true,
         "unif_min_cut": "0",
-        "elapsed_sec": 0.041
+        "elapsed_sec": 0.049
       },
       {
         "m": 6,
@@ -40,7 +40,7 @@
         "num_edges": 30,
         "k5_free": true,
         "unif_min_cut": "0",
-        "elapsed_sec": 0.538
+        "elapsed_sec": 0.603
       }
     ],
     "uniqueness_and_minimality": [
@@ -124,7 +124,7 @@
         "k5_free": true,
         "theorem_min_cut": "0",
         "uniform_min_cut": "-47/11",
-        "elapsed_sec": 0.462
+        "elapsed_sec": 0.453
       },
       {
         "m": 6,
@@ -165,7 +165,7 @@
       "k": 10,
       "num_edges": 70,
       "unif_min_cut": "0",
-      "elapsed_sec": 0.168
+      "elapsed_sec": 0.171
     }
   ],
   "complete_threshold": [
@@ -203,5 +203,5 @@
       "unif_cut_bad": "-5/2"
     }
   ],
-  "elapsed_sec": 1.65
+  "elapsed_sec": 1.74
 }

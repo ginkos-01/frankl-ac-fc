@@ -16,12 +16,16 @@ Uses:
          nonempty B-closed A subset 2^{[k]}!
        - Exact Rational Farkas Dual Certificate lambda_m in Q_{>=0} (sum lambda_m = 1) on
          B-closed families A_1,...,A_M such that sum_m lambda_m (n_i(A_m) - (1/2)|A_m|) < 0
-         for EVERY i in [k] (proving B is NOT Poonen-averaging!).
+         for EVERY i in [k] (proving B is NOT AC-FC!). By default (exact_gap=False),
+         is_poonen_fc stops as soon as the master LP drops below 0, returning a sound
+         Farkas upper bound (t_star_exact=False, guaranteeing t*_{AC-FC} <= t_ub < 0);
+         passing exact_gap=True continues adding violated cuts to minimax convergence
+         (min_v == t_star, t_star_exact=True) to compute the exact gap t*_{AC-FC}.
 
 IMPORTANT TERMINOLOGY CLARIFICATION (Standard Poonen-FC vs. Action-Closed FC):
   - *Standard Poonen-FC* (Poonen 1992): there exist weights w in Delta_{k-1} such that
     sum_{A in A} (sum_{i in A} w_i - 1/2) >= 0 for every *union-closed* B-absorbing family
-    A subset 2^{[k]} (satisfying BOTH A U A = A AND A U <B> = A; i.e., internal union-closure).
+    A subset 2^{[k]} (satisfying BOTH A U A = A AND A U B subset A (equivalently A U <B> subset A); i.e., internal union-closure).
   - *Action-Closed FC (AC-FC / Picard linear-closure FC)*: what `picard_min_closure` and
     `is_poonen_fc` actually decide! They drop internal union-closure A U A = A and require
     sum_{A in A} (sum_{i in A} w_i - 1/2) >= 0 for ALL B-closed families A subset 2^{[k]}
@@ -420,13 +424,15 @@ def is_poonen_fc(
     k: int,
     generators: List[int],
     max_cuts: int = 80,
+    exact_gap: bool = False,
 ) -> Dict:
-    """Exact decision procedure for whether B = generators (subset 2^{[k]}) is a Poonen-FC family.
-    Returns exact rational certificate (w* if FC, or Farkas dual lambda* if NOT FC)!
+    """Exact decision procedure for whether B = generators (subset 2^{[k]}) is an AC-FC family.
+    Returns exact rational certificate (w* if AC-FC, or Farkas dual lambda* if NOT AC-FC).
+    When exact_gap=False (default), stops early once the master LP drops below 0 (returning a
+    sound Farkas upper bound with t_star_exact=False). When exact_gap=True, continues adding
+    violated cuts until minimax convergence (min_v == t_star, t_star_exact=True).
     """
     t0 = time.time()
-    # Seed cuts with trivial single-element-absent / full-set?
-    # Actually seed with the upward-closure of {0} (just one arbitrary cut) — Wait: empty cut gives 0.
     # Start with uniform weights w = (1/k, ..., 1/k) and get first violated cut from Picard!
     w_cur = [Fraction(1, k)] * k
     cuts: List[List[int]] = []
@@ -437,6 +443,8 @@ def is_poonen_fc(
         return {
             "k": k,
             "is_fc": True,
+            "t_star": "0",
+            "t_star_exact": True,
             "w_star": [str(w) for w in w_cur],
             "min_closure_val": str(min_v),
             "cuts_used": 0,
@@ -447,32 +455,53 @@ def is_poonen_fc(
 
     while len(cuts) <= max_cuts:
         t_star, w_star, lam_star = solve_master_lp_exact(k, cuts)
+        active = []
         if t_star < 0:
-            # EXACT FARKAS REFUTATION!
-            active = []
             for m, lam in enumerate(lam_star):
                 if lam > 0:
-                    active.append({"lambda": str(lam), "size": len(cuts[m]), "sets": cuts[m] if len(cuts[m]) <= 32 else f"<{len(cuts[m])} sets>"})
+                    active.append({
+                        "lambda": str(lam),
+                        "size": len(cuts[m]),
+                        "sets": cuts[m] if len(cuts[m]) <= 32 else f"<{len(cuts[m])} sets>",
+                    })
+            if not exact_gap:
+                # EXACT FARKAS REFUTATION (sound upper bound on t*_AC-FC)!
+                return {
+                    "k": k,
+                    "is_fc": False,
+                    "t_star": str(t_star),
+                    "t_star_float": float(t_star),
+                    "t_star_exact": False,
+                    "farkas_terms": len(active),
+                    "farkas_sample": active[:6],
+                    "cuts_used": len(cuts),
+                    "elapsed_sec": round(time.time() - t0, 4),
+                }
+        # Separation oracle: check w_star via exact integer Dinic Min-Cut!
+        min_v, bad_A = picard_min_closure(k, generators, w_star)
+        if min_v >= 0:
+            # EXACT AC-FC PROOF!
+            return {
+                "k": k,
+                "is_fc": True,
+                "t_star": "0",
+                "t_star_exact": True,
+                "w_star": [str(w) for w in w_star],
+                "min_closure_val": str(min_v),
+                "cuts_used": len(cuts),
+                "elapsed_sec": round(time.time() - t0, 4),
+            }
+        if exact_gap and min_v >= t_star:
+            assert min_v == t_star, f"Minimax gap mismatch: min_v={min_v}, t_star={t_star}"
             return {
                 "k": k,
                 "is_fc": False,
                 "t_star": str(t_star),
                 "t_star_float": float(t_star),
+                "t_star_exact": True,
+                "w_star": [str(w) for w in w_star],
                 "farkas_terms": len(active),
                 "farkas_sample": active[:6],
-                "cuts_used": len(cuts),
-                "elapsed_sec": round(time.time() - t0, 4),
-            }
-        # Separation oracle: check w_star via exact integer Dinic Min-Cut!
-        min_v, bad_A = picard_min_closure(k, generators, w_star)
-        if min_v >= 0:
-            # EXACT POONEN-FC PROOF!
-            return {
-                "k": k,
-                "is_fc": True,
-                "t_star": str(t_star),
-                "w_star": [str(w) for w in w_star],
-                "min_closure_val": str(min_v),
                 "cuts_used": len(cuts),
                 "elapsed_sec": round(time.time() - t0, 4),
             }

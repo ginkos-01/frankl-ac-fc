@@ -376,7 +376,8 @@ def main():
     p7_dels = []
     for idx in range(len(p7_edges)):
         sub = [p7_edges[j] for j in range(len(p7_edges)) if j != idx]
-        res = pf.is_poonen_fc(7, sub)
+        res = pf.is_poonen_fc(7, sub, max_cuts=150, exact_gap=True)
+        assert res["is_fc"] is False and res["t_star_exact"] is True, f"P_7^(3) deletion failed exact gap: {res}"
         p7_dels.append({
             "dropped_edge": pf.fmt_sets(7, [p7_edges[idx]])[0],
             "is_fc": res["is_fc"],

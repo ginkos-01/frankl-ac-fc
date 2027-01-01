@@ -1,7 +1,7 @@
 # Action-Closed FC（AC-FC）結構理論：五個零電腦主定理與完整分類
 
 > **重要定義釐清（嚴格區分標準 Poonen-FC 與 AC-FC）**
-> - **標準 Poonen-FC（Poonen 1992）**：存在權重 $w \in \Delta_{k-1}$，使對每個**同時自身聯集封閉（$\mathcal{A} \uplus \mathcal{A} = \mathcal{A}$）且對 $\mathcal{B}$ 吸收（$\mathcal{A} \uplus \langle\mathcal{B}\rangle = \mathcal{A}$）**的族 $\mathcal{A} \subseteq 2^{[k]}$，皆有 $\sum_{S \in \mathcal{A}} (w(S) - \frac{1}{2}) \ge 0$。
+> - **標準 Poonen-FC（Poonen 1992）**：存在權重 $w \in \Delta_{k-1}$，使對每個**同時自身聯集封閉（$\mathcal{A} \uplus \mathcal{A} = \mathcal{A}$）且對 $\mathcal{B}$ 吸收（$\mathcal{A} \uplus \mathcal{B} \subseteq \mathcal{A}$）**的族 $\mathcal{A} \subseteq 2^{[k]}$，皆有 $\sum_{S \in \mathcal{A}} (w(S) - \frac{1}{2}) \ge 0$。
 > - **Action-Closed FC（`AC-FC`，或 Picard 線性閉包強 FC 族）**：**移除**內部聯集封閉約束 $\mathcal{A} \uplus \mathcal{A} = \mathcal{A}$，要求對**一切**滿足 $S \in \mathcal{A}, B \in \mathcal{B} \implies S \cup B \in \mathcal{A}$ 的族 $\mathcal{A} \subseteq 2^{[k]}$，皆有 $\sum_{S \in \mathcal{A}} (w(S) - \frac{1}{2}) \ge 0$。
 > - **邏輯蘊含關係**：
 >   $$\text{AC-FC} \;\Longrightarrow\; \text{標準 Poonen-FC} \;\Longrightarrow\; \text{對一切含 }\mathcal{B}\text{ 之聯集封閉族 }\mathcal{G}\text{ 皆滿足 Frankl 猜想}.$$
@@ -99,27 +99,27 @@ $$0 \le \sum_{S \in \mathcal{A}} \sum_{i=0}^{m-1} \bigl(|S \cap P_i| - 1\bigr) =
 
 ---
 
-## 6. 無窮非均權族 $\mathcal{G}_m^{(3)}$ 與 `[5]`、`[6]`、`[7]`（$m \le 8$）完整 AC-FC 分類
+## 6. 候選無窮非均權族 $\mathcal{G}_m^{(3)}$ 與 `[5]`、`[6]`、`[7]`（$m \le 8$）完整 AC-FC 分類
 
-- **$\mathcal{G}_m^{(3)} = \operatorname{cone}_x(m \times C_3) \cup \{T_0, \dots, T_{m-1}\}$**（$k = 3m+1,\, |\mathcal{B}| = 4m$，$w_x = \frac{1}{4}, w_v = \frac{1}{4m}$；$m$ 個不相交三角形置於 $\{3j,3j+1,3j+2\}$，$m=2$ 時 $T_0=\{0,1,3\}, T_1=\{2,4,5\}$，$m\ge 3$ 時 $T_i=\{3i, 3((i+1)\bmod m)+1, 3((i+2)\bmod m)+2\}$）：已驗證 `m = 2, 3, 4` 皆 $K_4^{(3)}$-free、`min_cut(w) = 0`、`unif_cut < 0`（且 **$\mathcal{G}_2^{(3)} \cong \mathcal{P}_7^{(3)}$**）。
+- **$\mathcal{G}_m^{(3)} = \operatorname{cone}_x(m \times C_3) \cup \{T_0, \dots, T_{m-1}\}$**（$k = 3m+1,\, |\mathcal{B}| = 4m$，$w_x = \frac{1}{4}, w_v = \frac{1}{4m}$；$m$ 個不相交三角形置於 $\{3j,3j+1,3j+2\}$，$m=2$ 時 $T_0=\{0,1,3\}, T_1=\{2,4,5\}$，$m\ge 3$ 時 $T_i=\{3i, 3((i+1)\bmod m)+1, 3((i+2)\bmod m)+2\}$）：已驗證 `m = 2, 3, 4` 皆 $K_4^{(3)}$-free、`min_cut(w) = 0`、`unif_cut < 0`；$m \ge 5$ 尚未證明（且 **$\mathcal{G}_2^{(3)} \cong \mathcal{P}_7^{(3)}$**）。
 - **`[5]`、`[6]`、`[7]`（$m \le 8$）全體 $K_4^{(3)}$-free AC-FC 分類**（[`k4free_n7_gen.cpp`](k4free_n7_gen.cpp)、[`screen_n7_exact.py`](screen_n7_exact.py)、[`screen_n7_m8_exact.py`](screen_n7_m8_exact.py)，`errors=0, maxcuts=0`）：
 
 | 頂點 | $m$ | 總非同構型 | `min_deg≥1` | 無共同頂點 | AC-FC 總數 | 包含極小 | 均權極小 | 備註 |
 |:---:|---:|---:|---:|---:|---:|---:|---:|---|
 | `[5]` | 4–7 | 15 | 15 | 11 | **0** | 0 | 0 | 全非 AC-FC（`m=8` 無 $K_4^{(3)}$-free 圖） |
-| `[6]` | 4–5 | 61 | 51 | 42 | **0** | 0 | 0 | 最佳 `t*=-18/749, -1/235` |
+| `[6]` | 4–5 | 61 | 51 | 42 | **0** | 0 | 0 | 全非 AC-FC（皆具精確 Farkas 反證） |
 | `[6]` | 6 | 86 | 82 | 77 | **1** | **1** | **1** | 唯一 $\mathcal{C}_3^{(3)}$ |
 | `[6]` | 7 | 138 | 137 | 133 | **5** | **3** | **3** | `[0],[1],[4]` 極小；`[2],[3]` 含 $\mathcal{C}_3^{(3)}$ |
 | `[6]` | 8 | 188 | 188 | 186 | **23** | **2** | **1** | 1 均權極小、1 非均權極小 $w=(\frac{1}{4},\frac{1}{4},(\frac{1}{8})^4)$ |
-| `[7]` | 6 | 495 | 409 | 394 | **0** | 0 | 0 | 最佳 `t*=-4/79583` |
+| `[7]` | 6 | 495 | 409 | 394 | **0** | 0 | 0 | 無孤立點全非 AC-FC（皆具精確 Farkas 反證） |
 | `[7]` | 7 | 1688 | 1550 | 1530 | **2** | **0** | 0 | 皆為 $\mathcal{C}_3^{(3)}$ + 1 懸掛邊（`w_0=0`） |
 | `[7]` | **8** | **5212** | **5024** | **5002** | **54** | **2** | **0** | 52 可約；**恰 2 個極小皆非均權** |
 
 > *統計慣例*：後三欄（AC-FC 總數、包含極小、均權極小）均僅統計**無孤立點（`min_deg ≥ 1`, spanning）**之超圖；加入孤立點不改變 AC-FC 與包含極小性。
 
 `[7], m = 8` 無孤立點（`min_deg ≥ 1`）唯一 2 個 AC-FC 包含極小族（皆具度序列 `[3,3,3,3,3,3,6]`、$w = (\frac{1}{4}, (\frac{1}{8})^6)$、`unif_cut = -9/14`）：
-1. $\mathcal{P}_7^{(3)} \cong \mathcal{G}_2^{(3)} = \operatorname{cone}_x(2 \times C_3) \cup \{\{0,1,3\}, \{2,4,5\}\}$（`|Aut| = 8`）。
-2. `df8 = cone_x(C_6) + {0,1,3} + {2,4,5}`（`|Aut| = 12`；刪三角形 `t* = -47/185872`，刪錐邊 `t* = -107/2311`）。
+1. $\mathcal{P}_7^{(3)} \cong \mathcal{G}_2^{(3)} = \operatorname{cone}_x(2 \times C_3) \cup \{\{0,1,3\}, \{2,4,5\}\}$（`|Aut| = 8`；刪邊精確 $t^*_{\text{AC}} \in \{-\frac{7}{18}, -\frac{3}{8}, -\frac{1}{4}\}$）。
+2. `df8 = cone_x(C_6) + {0,1,3} + {2,4,5}`（`|Aut| = 12`；刪三角形精確 $t^*_{\text{AC}} = -\frac{1}{2}$，刪錐邊精確 $t^*_{\text{AC}} = -\frac{1}{4}$）。
 
 ---
 

@@ -201,13 +201,12 @@
         "uniform_min_cut": "-9/14",
         "unif_nu_indep_weight": "4/7",
         "weights": "w_x=1/4, w_v=1/8 (v != x)",
-        "elapsed_sec": 0.009,
+        "elapsed_sec": 0.003,
         "all_deletions_nonfc": true,
         "unique_del_t_stars": [
-          "-1/56",
-          "-2261/29196",
-          "-246/2743",
-          "-701/11609"
+          "-1/4",
+          "-3/8",
+          "-7/18"
         ]
       },
       {
@@ -219,7 +218,7 @@
         "uniform_min_cut": "-27/5",
         "unif_nu_indep_weight": "3/5",
         "weights": "w_x=1/4, w_v=1/12 (v != x)",
-        "elapsed_sec": 0.052,
+        "elapsed_sec": 0.059,
         "drop_cone_min_cut_w": "-7/12",
         "drop_base_min_cut_w": "-5/4"
       },
@@ -232,9 +231,9 @@
         "uniform_min_cut": "-999/26",
         "unif_nu_indep_weight": "8/13",
         "weights": "w_x=1/4, w_v=1/16 (v != x)",
-        "elapsed_sec": 1.633
+        "elapsed_sec": 1.729
       }
     ]
   },
-  "elapsed_sec": 2.32
+  "elapsed_sec": 4.95
 }

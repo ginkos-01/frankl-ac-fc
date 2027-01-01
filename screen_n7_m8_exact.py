@@ -233,6 +233,14 @@ def main():
         is_min = (len(fc_dels) == 0)
 
         if is_min:
+            exact_del_ts = []
+            for ei in range(len(edges)):
+                sub = [edges[j] for j in range(len(edges)) if j != ei]
+                rs_ex = pf.is_poonen_fc(7, sub, max_cuts=200, exact_gap=True)
+                assert rs_ex["is_fc"] is False and rs_ex["t_star_exact"] is True, (
+                    f"Exact deletion gap failed: {rs_ex}"
+                )
+                exact_del_ts.append(rs_ex["t_star"])
             aut = aut_order_7(edges)
             known_match = [k for k, ref in known_m8.items() if is_iso_7(edges, ref)]
             rec = {
@@ -248,7 +256,8 @@ def main():
                 "aut_order": aut,
                 "cuts_used": item["res"]["cuts_used"],
                 "zero_weight_vertices": w_zero,
-                "nonfc_del_t_stars": sorted(set(nonfc_ts), key=lambda s: float(Fraction(s))),
+                "nonfc_del_t_stars": sorted(set(exact_del_ts), key=lambda s: float(Fraction(s))),
+                "nonfc_del_t_stars_exact": True,
             }
             minimal_fams.append(rec)
             print(
