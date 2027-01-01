@@ -88,7 +88,7 @@
         "1": 16,
         "2": 4
       },
-      "elapsed_sec": 0.007
+      "elapsed_sec": 0.008
     },
     {
       "name": "C_5^(3)",
@@ -127,7 +127,7 @@
         "1": 20,
         "2": 5
       },
-      "elapsed_sec": 0.051
+      "elapsed_sec": 0.067
     },
     {
       "name": "C_6^(3)",
@@ -170,7 +170,7 @@
         "1": 24,
         "2": 6
       },
-      "elapsed_sec": 0.38
+      "elapsed_sec": 0.726
     },
     {
       "name": "P_7^(3)",
@@ -203,7 +203,7 @@
         "1": 8,
         "2": 8
       },
-      "elapsed_sec": 0.009
+      "elapsed_sec": 0.016
     },
     {
       "name": "P_9^(3)",
@@ -240,7 +240,7 @@
         "1": 16,
         "2": 7
       },
-      "elapsed_sec": 0.023
+      "elapsed_sec": 0.031
     },
     {
       "name": "P_11^(3)",
@@ -281,7 +281,7 @@
         "1": 20,
         "2": 8
       },
-      "elapsed_sec": 0.19
+      "elapsed_sec": 0.261
     },
     {
       "name": "H_{7,3}",
@@ -314,7 +314,7 @@
         "2": 7,
         "3": 7
       },
-      "elapsed_sec": 0.007
+      "elapsed_sec": 0.008
     },
     {
       "name": "H_{9,3}",
@@ -350,7 +350,7 @@
         "1": 18,
         "2": 18
       },
-      "elapsed_sec": 0.023
+      "elapsed_sec": 0.028
     },
     {
       "name": "H_{8,3}",
@@ -384,7 +384,7 @@
         "1": 8,
         "2": 20
       },
-      "elapsed_sec": 0.009
+      "elapsed_sec": 0.011
     },
     {
       "name": "H_{8,4}",
@@ -419,7 +419,7 @@
         "2": 16,
         "4": 4
       },
-      "elapsed_sec": 0.01
+      "elapsed_sec": 0.012
     },
     {
       "name": "H_{10,5}",
@@ -458,7 +458,7 @@
         "2": 20,
         "4": 5
       },
-      "elapsed_sec": 0.101
+      "elapsed_sec": 0.123
     }
   ],
   "P7_minimality": {
@@ -485,7 +485,7 @@
         "t_star_float": -0.07744211535826825,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.0411
+        "elapsed_sec": 0.0445
       },
       {
         "dropped_edge": "{0,1,4}",
@@ -494,7 +494,7 @@
         "t_star_float": -0.07744211535826825,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.0371
+        "elapsed_sec": 0.0445
       },
       {
         "dropped_edge": "{0,3,4}",
@@ -503,7 +503,7 @@
         "t_star_float": -0.06038418468429667,
         "cuts_used": 13,
         "farkas_terms": 6,
-        "elapsed_sec": 0.0524
+        "elapsed_sec": 0.0633
       },
       {
         "dropped_edge": "{2,3,4}",
@@ -512,7 +512,7 @@
         "t_star_float": -0.017857142857142856,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.0373
+        "elapsed_sec": 0.0426
       },
       {
         "dropped_edge": "{0,2,5}",
@@ -521,7 +521,7 @@
         "t_star_float": -0.07744211535826825,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.0359
+        "elapsed_sec": 0.0408
       },
       {
         "dropped_edge": "{0,2,6}",
@@ -530,7 +530,7 @@
         "t_star_float": -0.07744211535826825,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.0374
+        "elapsed_sec": 0.0446
       },
       {
         "dropped_edge": "{0,5,6}",
@@ -539,7 +539,7 @@
         "t_star_float": -0.06038418468429667,
         "cuts_used": 13,
         "farkas_terms": 6,
-        "elapsed_sec": 0.0498
+        "elapsed_sec": 0.0594
       },
       {
         "dropped_edge": "{1,5,6}",
@@ -548,7 +548,7 @@
         "t_star_float": -0.017857142857142856,
         "cuts_used": 11,
         "farkas_terms": 5,
-        "elapsed_sec": 0.0344
+        "elapsed_sec": 0.0426
       }
     ]
   },
@@ -569,7 +569,7 @@
         "t_star_float": -0.125,
         "farkas_terms": 2,
         "cuts_used": 2,
-        "elapsed_sec": 0.0005,
+        "elapsed_sec": 0.0006,
         "terms": [
           {
             "lambda": "3/4",
@@ -647,7 +647,7 @@
         "t_star_float": -0.0696969696969697,
         "farkas_terms": 4,
         "cuts_used": 8,
-        "elapsed_sec": 0.0119,
+        "elapsed_sec": 0.0152,
         "terms": [
           {
             "lambda": "127/330",
@@ -829,7 +829,7 @@
         "t_star_float": -0.020631060674292233,
         "farkas_terms": 7,
         "cuts_used": 13,
-        "elapsed_sec": 0.0691,
+        "elapsed_sec": 0.0885,
         "terms": [
           {
             "lambda": "29902/55515",
@@ -2047,5 +2047,5 @@
     },
     "cache_size": 416
   },
-  "elapsed_sec": 37.18
+  "elapsed_sec": 49.46
 }

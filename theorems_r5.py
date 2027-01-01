@@ -395,7 +395,6 @@ def verify_Gm3() -> Dict:
             entry["unique_del_t_stars"] = sorted({d["t_star"] for d in dels})
         elif m == 3:
             # Verify dropping 1 cone edge and 1 base triple both strictly fail w AND check exact oracle if fast
-            cone_sub = edges[1:]  # first sorted edge is a base triple? Check explicitly:
             cone_idx = next(i for i, e in enumerate(edges) if (e >> (3 * m)) & 1)
             base_idx = next(i for i, e in enumerate(edges) if not ((e >> (3 * m)) & 1))
             mv_c, _ = pf.picard_min_closure(k, [edges[j] for j in range(len(edges)) if j != cone_idx], w)

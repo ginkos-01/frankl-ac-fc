@@ -2,7 +2,7 @@
 """
 Exact K_4^(3)-free AC-FC classification on [5] and [6]:
   1. Complete exact classification of ALL non-isomorphic K_4^(3)-free 3-uniform
-     hypergraphs on [6] for m = 4, 5, 6, 7 using incremental S_6 canonical extension.
+     hypergraphs on [6] for m = 4, 5, 6, 7, 8 using incremental S_6 canonical extension.
      Answers definitively whether m_min = 7 is the global minimum edge count for
      K_4^(3)-free Poonen-FC 3-graphs on [6], and lists EVERY minimal family!
   2. Generalized Analytic (r)-Uniform Common-Vertex Obstruction Theorem:
@@ -215,36 +215,71 @@ def main():
     os.makedirs("results", exist_ok=True)
     summary = {}
 
-    # 1. Complete K_4^(3)-free 3-uniform classification on [6] for m = 4, 5, 6, 7
-    print("=== 1. Complete K_4^(3)-free 3-uniform Classification on [6] (m = 4..7) ===")
-    levels = generate_k4_free_n6(max_m=7)
+    # 1. Complete K_4^(3)-free 3-uniform classification on [6] for m = 4, 5, 6, 7, 8
+    print("=== 1. Complete K_4^(3)-free 3-uniform Classification on [6] (m = 4..8) ===")
+    levels = generate_k4_free_n6(max_m=8)
+    expected = {
+        4: (20, 15, 11, 0, 0, 0),
+        5: (41, 36, 31, 0, 0, 0),
+        6: (86, 82, 77, 1, 1, 1),
+        7: (138, 137, 133, 5, 3, 3),
+        8: (188, 188, 186, 23, 2, 1),
+    }
     n6_stats = []
     minimal_fc_list = []
-    for m in [4, 5, 6, 7]:
+    unif_w6 = [Fraction(1, 6)] * 6
+    for m in [4, 5, 6, 7, 8]:
         tm = time.time()
         fams = levels[m]
+        spanning_cnt = 0
+        no_apex_cnt = 0
         fc_cnt = 0
+        min_cnt = 0
+        unif_min_cnt = 0
         best_t = None
         best_eb = None
         fc_details = []
-        # For speed on m=6,7: first check uniform weight w=(1/6)^6 via Picard (takes < 0.2ms each!)
+        # For speed on m=6..8: first check uniform weight w=(1/6)^6 via Picard (takes < 0.2ms each!)
         for eb in fams:
             edges = edges_from_bits(eb)
-            mv_u, _ = pf.picard_min_closure(6, edges, [Fraction(1, 6)] * 6)
+            deg = [sum(1 for e in edges if (e >> i) & 1) for i in range(6)]
+            if min(deg) >= 1:
+                spanning_cnt += 1
+                if max(deg) < m:
+                    no_apex_cnt += 1
+            mv_u, _ = pf.picard_min_closure(6, edges, unif_w6)
             if mv_u >= 0:
                 is_fc = True
                 t_val = Fraction(0)
                 w_star = ["1/6"] * 6
                 cuts_used = 0
+                unif_fc = True
             else:
-                res = pf.is_poonen_fc(6, edges)
+                res = pf.is_poonen_fc(6, edges, max_cuts=120)
+                assert res["is_fc"] is not None, f"Oracle hit MAX_CUTS on n=6, m={m}: {edges}"
                 is_fc = res["is_fc"]
                 t_val = Fraction(res.get("t_star", "0"))
                 w_star = res.get("w_star")
                 cuts_used = res.get("cuts_used")
+                unif_fc = False
             if is_fc:
                 fc_cnt += 1
-                deg = [sum(1 for e in edges if (e >> i) & 1) for i in range(6)]
+                is_min = True
+                for ei in range(len(edges)):
+                    sub = [edges[j] for j in range(len(edges)) if j != ei]
+                    mv_sub_u, _ = pf.picard_min_closure(6, sub, unif_w6)
+                    if mv_sub_u >= 0:
+                        is_min = False
+                        break
+                    rs_del = pf.is_poonen_fc(6, sub, max_cuts=120)
+                    assert rs_del["is_fc"] is not None, f"Oracle hit MAX_CUTS on deletion for n=6, m={m}: {sub}"
+                    if rs_del["is_fc"] is True:
+                        is_min = False
+                        break
+                if is_min:
+                    min_cnt += 1
+                    if unif_fc:
+                        unif_min_cnt += 1
                 pair_cnt = {}
                 for i, j in itertools.combinations(range(6), 2):
                     c = sum(1 for e in edges if (e & ((1 << i) | (1 << j))) == ((1 << i) | (1 << j)))
@@ -256,17 +291,32 @@ def main():
                     "pair_cov_hist": {str(k): v for k, v in sorted(pair_cnt.items())},
                     "w_star": w_star,
                     "cuts_used": cuts_used,
+                    "is_minimal": is_min,
+                    "uniform_fc": unif_fc,
                 })
             if best_t is None or t_val > best_t:
                 best_t = t_val
                 best_eb = eb
-        print(f"  m={m}: k4_free_noniso={len(fams):3d}, FC={fc_cnt}, best_t*={best_t} ({float(best_t):.6f})  ({time.time()-tm:.2f}s)")
+        actual = (len(fams), spanning_cnt, no_apex_cnt, fc_cnt, min_cnt, unif_min_cnt)
+        assert actual == expected[m], f"n=6, m={m} mismatch: got {actual}, expected {expected[m]}"
+        print(
+            f"  m={m}: k4_free_noniso={len(fams):3d}, spanning={spanning_cnt:3d}, no_apex={no_apex_cnt:3d}, "
+            f"FC={fc_cnt:2d}, minimal={min_cnt}, unif_min={unif_min_cnt}, best_t*={best_t} ({float(best_t):.6f})  ({time.time()-tm:.2f}s)"
+        )
         for fd in fc_details:
-            print(f"      FC: {fd['edges']}  deg={fd['degrees']}  pairs={fd['pair_cov_hist']}  w*={fd['w_star']}")
+            if fd["is_minimal"] or m <= 7:
+                print(
+                    f"      FC (min={fd['is_minimal']}, unif={fd['uniform_fc']}): "
+                    f"{fd['edges']}  deg={fd['degrees']}  pairs={fd['pair_cov_hist']}  w*={fd['w_star']}"
+                )
         n6_stats.append({
             "m": m,
             "k4_free_noniso": len(fams),
+            "spanning_count": spanning_cnt,
+            "no_apex_count": no_apex_cnt,
             "fc_count": fc_cnt,
+            "minimal_count": min_cnt,
+            "uniform_minimal_count": unif_min_cnt,
             "best_t_star": str(best_t),
             "best_t_star_float": float(best_t),
             "fc_families": fc_details,

@@ -37,7 +37,7 @@ $$0 \le \sum_{S \in \mathcal{A}} \sum_{P \in \mathcal{P}} d(P)\bigl(|S \cap P| -
 > 對任意 $w \in \Delta_{k-1}$ 有 $v_w(\mathcal{A}_1) = -(k-3)w_0 + \frac{k-4}{2}$、$v_w(\mathcal{A}_2) = (k-1)w_0 - \frac{k-2}{2}$。取 $\lambda_1 = \frac{k-1}{2(k-2)},\, \lambda_2 = \frac{k-3}{2(k-2)}$ 得
 > $$\min\bigl(v_w(\mathcal{A}_1), v_w(\mathcal{A}_2)\bigr) \le -\frac{1}{2(k-2)} < 0. \qquad \blacksquare$$
 
-- **定量分離意義**：$\mathrm{star}_{k, 3}$ 含 $\{0,1,2,3\}$ 的三個 3-子集（Poonen 1992 之 FC 族），故為**標準 Poonen-FC**；定理 2 證明它在 **AC-FC（Picard 最大流鬆弛）** 下精確失敗於 $t^*_{\text{AC}}(\mathrm{star}_{k,3}) = -\frac{1}{2(k-2)}$（`k = 4..10` 精確取等號），說明判定標準 Poonen-FC 時（如 Pulaj 2020/2023 的整數規劃方法）不能丟棄內部聯集封閉約束 $x_A + x_B - 1 \le x_{A \cup B}$、改用多項式時間最大流。
+- **定量分離意義**：$\mathrm{star}_{k, 3}$ 含 $\{0,1,2,3\}$ 的三個 3-子集（Poonen 1992 之 FC 族；Vaughan 2004 亦證任三個共點 3-集皆為標準 FC），故為**標準 Poonen-FC**；定理 2 證明它在 **AC-FC（Picard 最大流鬆弛）** 下精確失敗於 $t^*_{\text{AC}}(\mathrm{star}_{k,3}) = -\frac{1}{2(k-2)}$（`k = 4..10` 精確取等號），說明判定標準 Poonen-FC 時（如 Pulaj 2020/2023 的整數規劃方法）不能丟棄內部聯集封閉約束 $x_A + x_B - 1 \le x_{A \cup B}$、改用多項式時間最大流。
 
 ---
 
@@ -101,20 +101,23 @@ $$0 \le \sum_{S \in \mathcal{A}} \sum_{i=0}^{m-1} \bigl(|S \cap P_i| - 1\bigr) =
 
 ## 6. 無窮非均權族 $\mathcal{G}_m^{(3)}$ 與 `[5]`、`[6]`、`[7]`（$m \le 8$）完整 AC-FC 分類
 
-- **$\mathcal{G}_m^{(3)} = \operatorname{cone}_x(m \times C_3) \cup \{T_0, \dots, T_{m-1}\}$**（$k = 3m+1,\, |\mathcal{B}| = 4m$，$w_x = \frac{1}{4}, w_v = \frac{1}{4m}$）：已驗證 `m = 2, 3, 4` 皆 $K_4^{(3)}$-free、`min_cut(w) = 0`、`unif_cut < 0`（且 **$\mathcal{G}_2^{(3)} \cong \mathcal{P}_7^{(3)}$**）。
+- **$\mathcal{G}_m^{(3)} = \operatorname{cone}_x(m \times C_3) \cup \{T_0, \dots, T_{m-1}\}$**（$k = 3m+1,\, |\mathcal{B}| = 4m$，$w_x = \frac{1}{4}, w_v = \frac{1}{4m}$；$m$ 個不相交三角形置於 $\{3j,3j+1,3j+2\}$，$m=2$ 時 $T_0=\{0,1,3\}, T_1=\{2,4,5\}$，$m\ge 3$ 時 $T_i=\{3i, 3((i+1)\bmod m)+1, 3((i+2)\bmod m)+2\}$）：已驗證 `m = 2, 3, 4` 皆 $K_4^{(3)}$-free、`min_cut(w) = 0`、`unif_cut < 0`（且 **$\mathcal{G}_2^{(3)} \cong \mathcal{P}_7^{(3)}$**）。
 - **`[5]`、`[6]`、`[7]`（$m \le 8$）全體 $K_4^{(3)}$-free AC-FC 分類**（[`k4free_n7_gen.cpp`](k4free_n7_gen.cpp)、[`screen_n7_exact.py`](screen_n7_exact.py)、[`screen_n7_m8_exact.py`](screen_n7_m8_exact.py)，`errors=0, maxcuts=0`）：
 
 | 頂點 | $m$ | 總非同構型 | `min_deg≥1` | 無共同頂點 | AC-FC 總數 | 包含極小 | 均權極小 | 備註 |
 |:---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `[5]` | 4–7 | 15 | — | — | **0** | 0 | 0 | 全非 AC-FC |
-| `[6]` | 4–5 | 61 | — | — | **0** | 0 | 0 | 最佳 `t*=-18/749, -1/235` |
-| `[6]` | 6 | 86 | — | — | **1** | **1** | **1** | 唯一 $\mathcal{C}_3^{(3)}$ |
-| `[6]` | 7 | 138 | — | — | **5** | **3** | **3** | `[0],[1],[4]` 極小；`[2],[3]` 含 $\mathcal{C}_3^{(3)}$ |
+| `[5]` | 4–7 | 15 | 15 | 11 | **0** | 0 | 0 | 全非 AC-FC（`m=8` 無 $K_4^{(3)}$-free 圖） |
+| `[6]` | 4–5 | 61 | 51 | 42 | **0** | 0 | 0 | 最佳 `t*=-18/749, -1/235` |
+| `[6]` | 6 | 86 | 82 | 77 | **1** | **1** | **1** | 唯一 $\mathcal{C}_3^{(3)}$ |
+| `[6]` | 7 | 138 | 137 | 133 | **5** | **3** | **3** | `[0],[1],[4]` 極小；`[2],[3]` 含 $\mathcal{C}_3^{(3)}$ |
+| `[6]` | 8 | 188 | 188 | 186 | **23** | **2** | **1** | 1 均權極小、1 非均權極小 $w=(\frac{1}{4},\frac{1}{4},(\frac{1}{8})^4)$ |
 | `[7]` | 6 | 495 | 409 | 394 | **0** | 0 | 0 | 最佳 `t*=-4/79583` |
 | `[7]` | 7 | 1688 | 1550 | 1530 | **2** | **0** | 0 | 皆為 $\mathcal{C}_3^{(3)}$ + 1 懸掛邊（`w_0=0`） |
 | `[7]` | **8** | **5212** | **5024** | **5002** | **54** | **2** | **0** | 52 可約；**恰 2 個極小皆非均權** |
 
-`[7], m = 8` 唯一 2 個 AC-FC 包含極小族（皆具度序列 `[3,3,3,3,3,3,6]`、$w = (\frac{1}{4}, (\frac{1}{8})^6)$、`unif_cut = -9/14`）：
+> *統計慣例*：後三欄（AC-FC 總數、包含極小、均權極小）均僅統計**無孤立點（`min_deg ≥ 1`, spanning）**之超圖；加入孤立點不改變 AC-FC 與包含極小性。
+
+`[7], m = 8` 無孤立點（`min_deg ≥ 1`）唯一 2 個 AC-FC 包含極小族（皆具度序列 `[3,3,3,3,3,3,6]`、$w = (\frac{1}{4}, (\frac{1}{8})^6)$、`unif_cut = -9/14`）：
 1. $\mathcal{P}_7^{(3)} \cong \mathcal{G}_2^{(3)} = \operatorname{cone}_x(2 \times C_3) \cup \{\{0,1,3\}, \{2,4,5\}\}$（`|Aut| = 8`）。
 2. `df8 = cone_x(C_6) + {0,1,3} + {2,4,5}`（`|Aut| = 12`；刪三角形 `t* = -47/185872`，刪錐邊 `t* = -107/2311`）。
 
@@ -124,7 +127,7 @@ $$0 \le \sum_{S \in \mathcal{A}} \sum_{i=0}^{m-1} \bigl(|S \cap P_i| - 1\bigr) =
 
 | 研究軸線 | 國際文獻基準（SOTA） | 本專案定位與原創價值 |
 |---|---|---|
-| 熵方法全域下界 | Gilmer (2022, `0.01`) → Alweiss–Huang–Sellke / Chase–Lovett / Sawin (2022, `0.381966`) → Liu (2023, `0.3823455`) → Costa–Sadhu (`arXiv:2610.02295`, **`0.38288525`**) | `entropy_barrier.py` 為獨立驗證與近似封閉障礙診斷（未推進全域常數下界） |
+| 熵方法全域下界 | Gilmer (2022, `0.01`) → Alweiss–Huang–Sellke / Chase–Lovett / Sawin (2022, `0.381966`) → Liu (2023, `0.3823455`) → Costa–Sadhu (`arXiv:2610.02295`, **`0.38288525`**；2026 年底另有未經同儕審查預印本繼續推進) | `entropy_barrier.py` 為獨立驗證與近似封閉障礙診斷（未推進全域常數下界） |
 | 小規模窮舉 | $n \le 12$、$|\mathcal{F}| \le 46$ 已證成立（Bošnjak–Marković、Roberts–Simpson 等） | `extremal_uc.cpp`（$n \le 4$）僅作基準驗證 |
 | 標準 Poonen-FC（3-集與高均勻度） | Poonen (1992)、Vaughan (2004)、Morris (2006)、Marić et al. (2012)、Pulaj (2020 *Math. Comp.*, 2023 *Exp. Math.*: 證明 $\mathrm{FC}(3,n)=\lfloor n/2\rfloor+1$) | **未超越**標準 Poonen-FC 門檻演算法；但定理 2 精確量化了 Picard 最大流鬆弛與標準 Poonen-FC 之分離缺口 |
 | **Action-Closed FC（AC-FC）結構理論** | 文獻幾乎未單獨系統刻劃此線性／吸收閉包強子類 | **本專案核心原創貢獻**：零電腦定理 1–5（含 $r=3$ 平衡配對有向圖、$r=4$ 望遠鏡勢能線性族 $\mathcal{D}_m^{(4)}$、奇數非均權族 $\mathcal{P}_{2m+1}^{(3)}, \mathcal{P}_{2m+1}^{(4)}$、普遍邊極小性與權重唯一性）及 $n \le 7, m \le 8$ 完整分類 |
@@ -133,4 +136,4 @@ $$0 \le \sum_{S \in \mathcal{A}} \sum_{i=0}^{m-1} \bigl(|S \cap P_i| - 1\bigr) =
 
 ## 8. Lean 4.37.1 零依賴核心形式化與論文
 
-為消除對人類或 AI 文字推導的信任門檻，上述全部主定理與有限證書 `df8` 已在零 Mathlib 依賴、零 `sorry`、零自訂 `axiom`、零 `native_decide`（僅核心 `decide`）的單檔 [`lean/ACFC.lean`](lean/ACFC.lean)（Lean 4.37.1）中完整形式化，共計 **19 條主定理**，全部通過 `#print axioms` 稽核（僅依賴標準 Lean 核心公理 `propext`, `Classical.choice`, `Quot.sound` 或無公理）。詳見投稿級 `amsart` 論文稿 [`paper/acfc_frankl.tex`](paper/acfc_frankl.tex) 第 7 節與 `bash verify_all.sh`。
+為降低對人類或 AI 文字推導的信任門檻，上述主定理的核心 AC-FC／障礙／權重唯一性／邊極小性陳述與有限證書 `df8` 已在零 Mathlib 依賴、零 `sorry`、零自訂 `axiom`、零 `native_decide`（僅核心 `decide`）的單檔 [`lean/ACFC.lean`](lean/ACFC.lean)（Lean 4.37.1）中形式化，共計 **19 條主定理**，全部通過 `#print axioms` 稽核（僅依賴標準 Lean 核心公理 `propext`, `Classical.choice`, `Quot.sound` 或無公理）。需說明：Lean 內 `ACFC` 以整數／有理權重 `Fin k → Int` 敘述（有限整係數多面體之有理與實數可行性等價）；`balanced_pair_digraph_acfc` 將伸縮恆等式 `htelescope` 作為顯式假設（於 `Cm3_is_ACFC` 與 `PinchedOdd3_is_ACFC` 內完整證畢）；而 $K_4^{(3)}/K_5^{(4)}$-free 性質、$\mathcal{H}_{k,d}$、$\mathcal{P}_{2m+1}^{(4)}$ 非均權性、各數值缺口與 `[7]` 普查則由論文與精確腳本驗證。詳見投稿級 `amsart` 論文稿 [`paper/acfc_frankl.tex`](paper/acfc_frankl.tex) 第 7 節；`bash verify_all.sh` 執行 6 個核心 Python 腳本與 Lean 稽核（`[7]` 普查與輔助基準腳本另行執行）。

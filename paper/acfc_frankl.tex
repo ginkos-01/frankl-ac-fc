@@ -54,7 +54,7 @@ In this note we isolate and systematically study the strictly stronger linear-cl
   \item Strict non-uniformity, weight uniqueness, and universal single-edge $\ACFC$-minimality of $\cP_{2m+1}^{(3)}$ for all $m \ge 3$.
   \item A $2$-pair telescoping potential theorem establishing the linear-size $4$-uniform $K_5^{(4)}$-free family $\cD_m^{(4)}$ ($k=2m$, $|\cB|=5m$, $m \ge 4$) with unique uniform weights and universal $\ACFC$ single-edge minimality, plus an odd-vertex non-uniform corollary $\cP_{2m+1}^{(4)}$ ($k=2m+1 \ge 11$, $|\cB|=5(m+1)$).
 \end{enumerate}
-Complementing these theorems, we report a complete exact classification of all non-isomorphic $K_4^{(3)}$-free $\ACFC$ $3$-graphs on $[5]$, $[6]$, and $[7]$ (up to $m=8$ edges). On $[7]$ with $m=8$, among $5{,}212$ non-isomorphic $K_4^{(3)}$-free $3$-graphs, exactly $2$ are inclusion-minimal $\ACFC$: $\cP_7^{(3)} \cong \cG_2^{(3)}$ and $\mathsf{df8} = \operatorname{cone}_x(C_6) \cup \{\{0,1,3\},\{2,4,5\}\}$, both strictly non-uniform with $w=(\frac{1}{4},(\frac{1}{8})^6)$. The family $\mathsf{df8}$ is also certified by a $79$-arc integer flow verified in the Lean~4 kernel.
+Complementing these theorems, we report a complete exact classification of all non-isomorphic $K_4^{(3)}$-free $\ACFC$ $3$-graphs on $[5]$, $[6]$, and $[7]$ (up to $m=8$ edges). On $[7]$ with $m=8$, among the $5{,}024$ spanning (isolated-vertex-free) non-isomorphic $K_4^{(3)}$-free $3$-graphs (out of $5{,}212$ total), exactly $2$ are inclusion-minimal $\ACFC$: $\cP_7^{(3)} \cong \cG_2^{(3)}$ and $\mathsf{df8} = \operatorname{cone}_x(C_6) \cup \{\{0,1,3\},\{2,4,5\}\}$, both strictly non-uniform with $w=(\frac{1}{4},(\frac{1}{8})^6)$. The family $\mathsf{df8}$ is also certified by a $79$-arc integer flow verified in the Lean~4 kernel.
 \end{abstract}
 
 \maketitle
@@ -88,7 +88,7 @@ To measure how far $\cB$ is from being $\ACFC$, we use the \emph{$\ACFC$ gap}
 so that $\cB$ is $\ACFC$ if and only if $t^*_{\ACFC}(\cB) \ge 0$ (the empty family gives $t^*_{\ACFC} \le 0$). For each fixed $w$ the inner minimum is a single Picard maximum-weight closure (min-cut) problem, and the outer function is concave in $w$.
 
 \begin{remark}[Honest positioning against the literature]
-We emphasize what this paper does \emph{not} claim: it does not improve the universal frequency lower bound for Frankl's conjecture (Gilmer's breakthrough constant $0.01$~\cite{Gilmer2022} was improved to $\frac{3-\sqrt{5}}{2} \approx 0.381966$ by Alweiss--Huang--Sellke~\cite{AHS2022}, Chase--Lovett~\cite{ChaseLovett2022}, and Sawin~\cite{Sawin2022}, then to $0.3823455$ by Liu~\cite{Liu2023}, and to $0.38288525$ by Costa--Sadhu~\cite{CostaSadhu2026}), nor does it improve computational thresholds for standard Poonen-FC (where Pulaj~\cite{Pulaj2019,Pulaj2021} combined cutting planes with exact rational integer programming to prove Morris's~\cite{Morris2006} $3$-sets conjecture $\mathrm{FC}(3,n) = \lfloor n/2 \rfloor + 1$, building on Poonen~\cite{Poonen1992}, Vaughan~\cite{Vaughan2002,Vaughan2004}, and Mari\'c--\v{Z}ivkovi\'c--Vu\v{c}kovi\'c~\cite{Maric2012}; see the survey~\cite{BruhnSchaudt2015}).
+We emphasize what this paper does \emph{not} claim: it does not improve the universal frequency lower bound for Frankl's conjecture (Gilmer's breakthrough constant $0.01$~\cite{Gilmer2022} was improved to $\frac{3-\sqrt{5}}{2} \approx 0.381966$ by Alweiss--Huang--Sellke~\cite{AHS2022}, Chase--Lovett~\cite{ChaseLovett2022}, and Sawin~\cite{Sawin2022}, then to $0.3823455$ by Liu~\cite{Liu2023}, and to $0.38288525$ by Costa--Sadhu~\cite{CostaSadhu2026}, with further unrefereed preprint improvements continuing in late 2026), nor does it improve computational thresholds for standard Poonen-FC (where Pulaj~\cite{Pulaj2019,Pulaj2021} combined cutting planes with exact rational integer programming to prove Morris's~\cite{Morris2006} $3$-sets conjecture $\mathrm{FC}(3,n) = \lfloor n/2 \rfloor + 1$, building on Poonen~\cite{Poonen1992}, Vaughan~\cite{Vaughan2002,Vaughan2004}, and Mari\'c--\v{Z}ivkovi\'c--Vu\v{c}kovi\'c~\cite{Maric2012}; see the survey~\cite{BruhnSchaudt2015}).
 
 Instead, the contribution here is a clean structural theory, with its core statements formalized in Lean, of the \emph{linear/max-flow strengthening} $\ACFC$:
 \begin{itemize}
@@ -180,7 +180,7 @@ For any $S \subseteq [k]$ and $B \in \cB$, the union $S \cup B$ contains $0$ and
 giving the stated identities. The convex combination cancels $w_0$ and equals $-\frac{1}{2(k-2)}$.
 \end{proof}
 
-Since $\mathrm{star}_{k,r}$ is invariant under all permutations fixing $0$ and $w \mapsto \min_{\cA} v_w(\cA)$ is concave, the maximum defining $t^*_{\ACFC}(\mathrm{star}_{k,r})$ is attained at a symmetric weight $w = (w_0, w_1, \dots, w_1)$. Exact $1$-dimensional Picard min-cut computations over this parameter confirm that $t^*_{\ACFC}(\mathrm{star}_{k,3}) = -\frac{1}{2(k-2)}$ is tight for $k = 4, \dots, 10$, while $\mathrm{star}_{k,4}$ ($k=5,\dots,9$) and $\mathrm{star}_{k,5}$ ($k=6,\dots,9$) are strictly more negative by factors of $7.0\times$--$11.7\times$ and $22.7\times$--$65.8\times$, respectively. Since $\mathrm{star}_{k,3}$ ($k \ge 4$) contains three $3$-subsets of the $4$-set $\{0,1,2,3\}$, which form a standard FC-family by Poonen~\cite{Poonen1992} (cf.\ also \cite{Morris2006,Pulaj2021}), it is standard Poonen-FC, and Theorem~\ref{thm:obstruction} gives a sharp quantitative separation between $\ACFC$ and standard Poonen-FC.
+Since $\mathrm{star}_{k,r}$ is invariant under all permutations fixing $0$ and $w \mapsto \min_{\cA} v_w(\cA)$ is concave, the maximum defining $t^*_{\ACFC}(\mathrm{star}_{k,r})$ is attained at a symmetric weight $w = (w_0, w_1, \dots, w_1)$. Exact $1$-dimensional Picard min-cut computations over this parameter confirm that $t^*_{\ACFC}(\mathrm{star}_{k,3}) = -\frac{1}{2(k-2)}$ is tight for $k = 4, \dots, 10$, while $\mathrm{star}_{k,4}$ ($k=5,\dots,9$) and $\mathrm{star}_{k,5}$ ($k=6,\dots,9$) are strictly more negative by factors of $7.0\times$--$11.7\times$ and $22.7\times$--$65.8\times$, respectively. Since $\mathrm{star}_{k,3}$ ($k \ge 4$) contains three $3$-subsets of the $4$-set $\{0,1,2,3\}$, which form a standard FC-family by Poonen~\cite{Poonen1992} (and more generally any three $3$-sets sharing an element are standard FC by Vaughan~\cite{Vaughan2004}; cf.\ also \cite{Morris2006,Pulaj2021}), it is standard Poonen-FC, and Theorem~\ref{thm:obstruction} gives a sharp quantitative separation between $\ACFC$ and standard Poonen-FC.
 
 \section{Weight Uniqueness and Universal \texorpdfstring{$\ACFC$}{AC-FC} Edge-Minimality}\label{sec:min}
 
@@ -199,7 +199,7 @@ Let $m \ge 2$ and write $P_i = \{a_i, b_i\} = \{2i, 2i+1\}$ on $[2m]$.
 \begin{proof}
 (1) Every transversal picking one vertex from each $P_i$ is $\cC_m^{(3)}$-independent; pairing it with its complement forces $w(S) = \frac{1}{2}$ for all transversals, hence $w(a_i) = w(b_i) =: u_i$ and $\sum_{i=0}^{m-1} u_i = \frac{1}{2}$. For each $j \in \Z/m\Z$, the set $P_j \cup \{a_i : i \notin \{j, j+1\}\}$ is $\cC_m^{(3)}$-independent, so Lemma~\ref{lem:indep} gives $2u_j + \sum_{i \notin \{j,j+1\}} u_i \le \frac{1}{2}$, i.e.\ $u_j \le u_{j+1}$. Cycling around $\Z/m\Z$ forces $u_0 = \dots = u_{m-1} = \frac{1}{2m}$.
 
-(2) By edge-transitivity, assume $e = P_0 \cup \{a_1\}$. Consider the following $2m+2$ sets, each readily checked to contain no edge of $\cC_m^{(3)} \setminus \{e\}$:
+(2) By edge-transitivity, assume $e = P_0 \cup \{a_1\}$. Consider the following weighted multiset of $2m+2$ sets (at $m=2$, $T_0^{(a)}=T_0^{(b)}$ and $T_1^{(a)}=T_1^{(b)}$ coincide, merging their weights in the convex combination), each readily checked to contain no edge of $\cC_m^{(3)} \setminus \{e\}$:
 \begin{align*}
   T_0^{(a)} &= P_0 \cup \{a_1\} \cup \{a_i : i \ge 2\}, & T_0^{(b)} &= P_0 \cup \{a_1\} \cup \{b_i : i \ge 2\} & (\lambda &= \tfrac{m}{m(m+3)}), \\
   U^{(a)} &= \{b_1\} \cup \{a_i : i \neq 1\}, & U^{(b)} &= \{b_1\} \cup \{b_i : i \neq 1\} & (\lambda &= \tfrac{m}{m(m+3)}), \\
@@ -276,7 +276,7 @@ Fix $i$ and partition any $\cD_m^{(4)}$-action-closed family $\cA$ into $64$-ele
     \item $(\emptyset, \emptyset, P_{i+2}) \to (P_i, P_{i+1}, P_{i+2})$.
   \end{enumerate}
 \end{itemize}
-Thus $\sum_{S \in \cA_R} c_i(S) \ge 0$ for every fiber $R$. Summing over $R$ and then over $i \in \Z/m\Z$ telescopes $\phi$ away, yielding $0 \le \sum_{S \in \cA} \sum_{i=0}^{m-1} (|S \cap P_i| - 1) = 2m \cdot v_w(\cA)$.
+Thus $\sum_{S \in \cA_R} c_i(S) \ge 0$ for every fiber $R$. Summing over $R$ and then over $i \in \Z/m\Z$ telescopes $\phi$ away, yielding $0 \le \sum_{S \in \cA} \sum_{i=0}^{m-1} (|S \cap P_i| - 1) = 2m \cdot v_w(\cA)$. For $m \ge 3$, all $5m$ edges of $\cD_m^{(4)}$ are distinct: Type~1 edges contain two consecutive pairs, uniquely determining $i$ since $m \ge 3$, whereas Type~2 edges contain a unique full pair $P_i$. In particular, $\cD_3^{(4)}$ has $15 = \binom{6}{4}$ edges and equals $K_6^{(4)}$. To prove $K_5^{(4)}$-freeness for $m \ge 4$, suppose a $5$-set $W \subseteq [2m]$ has all five $4$-subsets in $\cD_m^{(4)}$. Since every edge contains a full pair $P_i$, $W$ must contain at least two full pairs (if it contained at most one, deleting a vertex from that pair, or any vertex if none existed, would leave a $4$-subset with no full pair); thus $W = P_i \cup P_j \cup \{z\}$ for distinct $i, j, \ell \in \Z/m\Z$ and $z \in P_\ell$. Deleting one vertex of $P_j$ leaves a $4$-subset whose unique full pair is $P_i$, forcing it to be a Type~2 edge from $P_i$ and hence $\{j,\ell\} = \{i+1, i+2\}$ in $\Z/m\Z$. Symmetrically, deleting one vertex of $P_i$ forces $\{i,\ell\} = \{j+1, j+2\}$. If $j \equiv i+1$ and $\ell \equiv i+2$, then $j+1 \equiv \ell$ forces $i \equiv j+2 \equiv i+3 \pmod m$, so $m \mid 3$; if $j \equiv i+2$ and $\ell \equiv i+1$, then $\ell \in \{i+3, i+4\}$ with $m \ge 3$ excludes $i+1 \equiv i+3$ and forces $i+1 \equiv i+4 \pmod m$, again $m \mid 3$. Hence $m = 3$, contradicting $m \ge 4$.
 
 (2) The exact same independent sets as in Theorem~\ref{thm:cm3-min}(1) are $\cD_m^{(4)}$-independent (every edge contains a full pair $P_i$ together with a vertex of $P_{i+1}$, and none of these sets contains such a configuration), forcing unique uniform weights $w_v = \frac{1}{2m}$ even after deleting any edge. Deleting Type~1 edge $e_1 = P_0 \cup P_1$ leaves $T_1^* = P_0 \cup P_1 \cup \{a_3, \dots, a_{m-1}\}$ independent of size $m+1$; deleting Type~2 edge $e_2 = P_0 \cup \{a_1, a_2\}$ leaves $T_2^* = P_0 \cup \{a_1, a_2, \dots, a_{m-1}\}$ independent of size $m+1$. Both satisfy $w(T^*) = \frac{m+1}{2m} > \frac{1}{2}$, contradicting Lemma~\ref{lem:indep}.
 \end{proof}
@@ -295,20 +295,21 @@ Using \texttt{higher\_unif\_r6.py}, exact integer Dinic computations verify that
 
 \section{Complete \texorpdfstring{$K_4^{(3)}$}{K4^(3)}-Free \texorpdfstring{$\ACFC$}{AC-FC} Classifications (\texorpdfstring{$n \le 7$, $m \le 8$}{n <= 7, m <= 8})}\label{sec:census}
 
-Using incremental $S_k$ canonical generation with exact 1-WL color refinement (\texttt{k4free\_n6\_r3.py}, \texttt{k4free\_n7\_gen.cpp}), exact integer Dinic pre-screening, and an exact rational cutting-plane oracle (\texttt{poonen\_fc\_oracle.py}, \texttt{screen\_n7\_exact.py}, \texttt{screen\_n7\_m8\_exact.py}) completing with zero errors and zero cut-limit timeouts, we obtain Table~\ref{tab:census}. As an independent check, the number of $[7]$-graphs with an isolated vertex matches the $[6]$-census identically for all $m = 2, \dots, 8$: $3, 7, 20, 41, 86, 138, 188$.
+Using incremental $S_k$ canonical generation with exact 1-WL color refinement (\texttt{k4free\_n6\_r3.py}, \texttt{k4free\_n7\_gen.cpp}), exact integer Dinic pre-screening, and an exact rational cutting-plane oracle (\texttt{poonen\_fc\_oracle.py}, \texttt{screen\_n7\_exact.py}, \texttt{screen\_n7\_m8\_exact.py}) completing with zero errors and zero cut-limit timeouts, we obtain Table~\ref{tab:census}. Because adding an isolated vertex $v$ leaves $\ACFC$ and inclusion-minimality unchanged (taking $\cA = 2^{[n]\setminus\{v\}}$ forces $w_v = 0$), the last three columns of Table~\ref{tab:census} count \emph{spanning} ($\delta \ge 1$) hypergraphs on $[n]$, and graphs with a common vertex (apex) are excluded a priori by Theorem~\ref{thm:obstruction}. As an independent check, the number of $[7]$-graphs with an isolated vertex matches the $[6]$-census identically for all $m = 2, \dots, 8$: $3, 7, 20, 41, 86, 138, 188$.
 
 \begin{table}[ht]
 \centering
-\caption{Complete exact $K_4^{(3)}$-free $\ACFC$ classification for $n \le 7$ and $m \le 8$.}
+\caption{Complete exact $K_4^{(3)}$-free $\ACFC$ classification for $n \le 7$ and $m \le 8$ (the last three columns count spanning hypergraphs with $\delta \ge 1$; on $[5]$, no $K_4^{(3)}$-free $3$-graph has $m=8$ edges).}
 \label{tab:census}
 \begin{tabular}{@{}rrrrrrrr@{}}
 \toprule
 $n$ & $m$ & Total non-iso & $\delta \ge 1$ & No apex & $\ACFC$ & Minimal & Uniform minimal \\
 \midrule
-$5$ & $4$--$7$ & $15$ & -- & -- & $0$ & $0$ & $0$ \\
-$6$ & $4$--$5$ & $61$ & -- & -- & $0$ & $0$ & $0$ \\
-$6$ & $6$ & $86$ & -- & -- & $1$ & $1$ & $1$ ($\cC_3^{(3)}$) \\
-$6$ & $7$ & $138$ & -- & -- & $5$ & $3$ & $3$ \\
+$5$ & $4$--$7$ & $15$ & $15$ & $11$ & $0$ & $0$ & $0$ \\
+$6$ & $4$--$5$ & $61$ & $51$ & $42$ & $0$ & $0$ & $0$ \\
+$6$ & $6$ & $86$ & $82$ & $77$ & $1$ & $1$ & $1$ ($\cC_3^{(3)}$) \\
+$6$ & $7$ & $138$ & $137$ & $133$ & $5$ & $3$ & $3$ \\
+$6$ & $8$ & $188$ & $188$ & $186$ & $23$ & $2$ & $1$ \\
 $7$ & $6$ & $495$ & $409$ & $394$ & $0$ & $0$ & $0$ \\
 $7$ & $7$ & $1{,}688$ & $1{,}550$ & $1{,}530$ & $2$ & $0$ & $0$ \\
 $7$ & $8$ & $5{,}212$ & $5{,}024$ & $5{,}002$ & $54$ & $2$ & $0$ \\
@@ -316,13 +317,13 @@ $7$ & $8$ & $5{,}212$ & $5{,}024$ & $5{,}002$ & $54$ & $2$ & $0$ \\
 \end{tabular}
 \end{table}
 
-For $n = 7$ and $m = 7$, both $\ACFC$ families are simply $\cC_3^{(3)}$ plus a single pendant edge, the pendant vertex receiving weight $0$. For $n = 7$ and $m = 8$, among all $54$ $\ACFC$ families, $52$ are single-edge reducible to smaller $\ACFC$ families, and \emph{exactly two} are inclusion-minimal. Remarkably, both share the degree sequence $(3,3,3,3,3,3,6)$, the apex-doubled weight vector $w = (\frac{1}{8},\dots,\frac{1}{8},\frac{1}{4})$, and uniform min-cut $-\frac{9}{14}$:
+On $[6]$ at $m = 8$, one of the two minimal $\ACFC$ families is already strictly non-uniform with $w = (\frac{1}{4},\frac{1}{4},(\frac{1}{8})^4)$ (uniform min-cut $-\frac{1}{6}$), while the other is uniform. For $n = 7$ and $m = 7$, both spanning $\ACFC$ families are simply $\cC_3^{(3)}$ plus a single pendant edge, the pendant vertex receiving weight $0$. For $n = 7$ and $m = 8$, among all $54$ spanning $\ACFC$ families, $52$ are single-edge reducible to smaller $\ACFC$ families, and \emph{exactly two} are inclusion-minimal. Remarkably, both share the degree sequence $(3,3,3,3,3,3,6)$, the apex-doubled weight vector $w = (\frac{1}{8},\dots,\frac{1}{8},\frac{1}{4})$, and uniform min-cut $-\frac{9}{14}$:
 \begin{enumerate}
   \item $\cP_7^{(3)} \cong \cG_2^{(3)} = \operatorname{cone}_x(2 \times C_3) \cup \{\{0,1,3\},\{2,4,5\}\}$ ($|\mathrm{Aut}| = 8$), proved $\ACFC$ by Theorem~\ref{thm:bpd}.
   \item $\mathsf{df8} = \operatorname{cone}_x(C_6) \cup \{\{0,1,3\},\{2,4,5\}\}$ ($|\mathrm{Aut}| = 12$, link of $x=6$ is the $6$-cycle $0$--$2$--$1$--$5$--$3$--$4$--$0$ with bipartition triples added), whose $8$ single-edge deletions are all non-$\ACFC$ (triangles: $t^*_{\ACFC} = -\frac{47}{185872}$; cone edges: $t^*_{\ACFC} = -\frac{107}{2311}$).
 \end{enumerate}
 
-The first example also embeds into the cone-over-triangles family $\cG_m^{(3)} = \operatorname{cone}_x(m \times C_3) \cup \{T_0,\dots,T_{m-1}\}$ ($k=3m+1$, $|\cB|=4m$, $w_x=\frac{1}{4}$, $w_{v\neq x}=\frac{1}{4m}$), verified to be $K_4^{(3)}$-free and strictly non-uniform $\ACFC$ at $m=2,3,4$.
+The first example also embeds into the cone-over-triangles family $\cG_m^{(3)} = \operatorname{cone}_x(m \times C_3) \cup \{T_0,\dots,T_{m-1}\}$ on vertex set $[3m] \cup \{x\}$ ($x = 3m$, $k = 3m+1$, $|\cB| = 4m$, weights $w_x = \frac{1}{4}$, $w_{v \neq x} = \frac{1}{4m}$), where $\operatorname{cone}_x(m \times C_3)$ consists of the $3m$ cone triples $\{x,u,v\}$ over $m$ vertex-disjoint triangles on $\{3j,3j+1,3j+2\}$ ($0 \le j < m$), and the $m$ base triples are $T_0 = \{0,1,3\}$, $T_1 = \{2,4,5\}$ for $m = 2$, and the cyclic transversals $T_i = \{3i,\, 3((i+1)\bmod m)+1,\, 3((i+2)\bmod m)+2\}$ ($0 \le i < m$) for $m \ge 3$. Exact computations (\texttt{theorems\_r5.py}) verify that $\cG_m^{(3)}$ is $K_4^{(3)}$-free and strictly non-uniform $\ACFC$ at $m=2,3,4$.
 
 \section{Lean~4 Kernel Formalization and Reproducibility}\label{sec:lean}
 
@@ -339,8 +340,10 @@ To minimize reliance on unverified human or AI prose, we provide a completely de
   \item Corollary~\ref{cor:podd4} (all $m \ge 5$): \texttt{PinchedOdd4\_is\_ACFC};
   \item \texttt{df8\_is\_ACFC}, verified via pure kernel reduction (\texttt{decide}) of a $79$-arc integer flow certificate on $2^7 = 128$ states (relabelled with $A=\{0,1,2\}$, $B=\{3,4,5\}$, $x=6$; the half-scaled capacities in $\{1,2\}$ from \texttt{results/df8\_flow\_cert.json} are doubled in \texttt{df8ArcsScaled} to match the integer value function $2w(S)-8$ in \texttt{flow\_soundness}).
 \end{itemize}
+Two formalization conventions should be noted explicitly. First, \texttt{ACFC} in \texttt{lean/ACFC.lean} is formulated over non-negative integer weights $w : \mathrm{Fin}\,k \to \Z$ with $\sum_i w_i > 0$ (equivalently rational weights in $\Delta_{k-1} \cap \Q^k$); since the $\ACFC$ polytope is cut out by finitely many integer-coefficient linear inequalities, rational and real feasibility over $\Delta_{k-1}$ coincide (and the paper proofs above hold directly over $\R$). Second, \texttt{balanced\_pair\_digraph\_acfc} abstracts the flow-conservation algebra by taking the telescoping identity (\texttt{htelescope}) as a hypothesis, which is then proved explicitly inside Lean for \texttt{Cm3\_is\_ACFC} and \texttt{PinchedOdd3\_is\_ACFC}.
+
+Executing \texttt{bash verify\_all.sh} runs the six core Python exact-arithmetic verification scripts (\texttt{verify\_p3\_certs.py}, \texttt{design\_fc\_r2.py}, \texttt{k4free\_n6\_r3.py}, \texttt{pair\_digraph\_r4.py}, \texttt{theorems\_r5.py}, and \texttt{higher\_unif\_r6.py}), a static purity check on \texttt{lean/ACFC.lean}, and \texttt{lean lean/ACFC.lean} (including \texttt{\#print axioms} checks confirming that all $19$ theorems depend only on standard Lean kernel axioms). The exhaustive $[7]$ enumeration (\texttt{k4free\_n7\_gen.cpp}, \texttt{screen\_n7\_exact.py}, \texttt{screen\_n7\_m8\_exact.py}) and auxiliary benchmark scripts (\texttt{entropy\_barrier.py}, \texttt{extremal\_uc.cpp}) are run separately.
 \end{sloppypar}
-Executing \texttt{bash verify\_all.sh} runs all Python exact-arithmetic verification scripts, a static purity check on \texttt{lean/ACFC.lean}, and \texttt{lean lean/ACFC.lean} (including \texttt{\#print axioms} checks confirming that all $19$ theorems depend only on standard Lean kernel axioms).
 
 \section*{Acknowledgments}
 Research initiated in early 2024; formalized and completed in December 2026. The author acknowledges AI assistance in computational exploration, manuscript preparation, and Lean~4 formalization; all $19$ main theorems are independently verified by the Lean~4.37.1 kernel (\texttt{lean/ACFC.lean}) without Mathlib, \texttt{sorry}, custom axioms, or \texttt{native\_decide}. The source code, exact-arithmetic certificates, and Lean formalization are publicly available at \url{https://github.com/ginkos-01/frankl-ac-fc} (archived at \href{https://doi.org/10.5281/zenodo.25747546}{doi:10.5281/zenodo.25747546}).

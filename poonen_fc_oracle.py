@@ -65,9 +65,9 @@ class Dinic:
 
     def max_flow(self, s: int, t: int) -> int:
         flow = 0
-        INF = 10 ** 30
         n = self.n
         adj = self.adj
+        INF = sum(cap for _, cap, _ in adj[s] if cap > 0) + 1
         while True:
             level = [-1] * n
             level[s] = 0
